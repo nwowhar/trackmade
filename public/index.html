@@ -143,6 +143,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .guide ol{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.45}.guide ol li{margin:3px 0}
 .guide .g-tip{font-size:13px;color:var(--muted);margin:6px 0}
 .guide .g-act{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.routebox{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:12px 12px 4px;background:var(--card)}
+.rb-h{margin:0 0 8px;font-size:15px}.rb-h span{color:var(--muted);font-size:14px}
+#rbmap{height:230px;border-radius:10px;overflow:hidden;background:var(--soft);z-index:0}
+.rb-days{list-style:none;padding:0;margin:10px 0 4px;font-size:14px}.rb-days li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.rb-days li:first-child{border-top:0}.rb-days i{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:700 12px/22px var(--f-body);text-align:center;font-style:normal}
+.rb-days .km{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.rb-warn{background:#fff4e8;color:#7a4300;border-radius:10px;padding:9px 12px;margin:6px 0;font-size:14px}
 .later{border:1.5px solid var(--ok);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px}
 .sizes{display:grid;gap:8px}
 label.opt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
@@ -488,6 +495,13 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
           <label class="field" for="routeReq">Can't see yours? Type any trail, ride, race or track and we'll build it
             <input id="routeReq" type="text" placeholder="e.g. Bibbulmun Track, Albany to Walpole, 3–9 March" autocomplete="off"></label>
           <p class="hint">We build it from the official route and send an order confirmation with the 3D model before we make it.</p>
+        </div>
+        <div class="routebox" id="routebox" hidden>
+          <p class="rb-h"><b>Your route</b> <span id="rb-sum"></span></p>
+          <div id="rbmap" aria-label="Map of your route"></div>
+          <ol class="rb-days" id="rb-days"></ol>
+          <div id="rb-warn"></div>
+          <p class="hint" id="rb-note">Check every day is here. Missing one? Add it above.</p>
         </div>
       </div>
 
@@ -869,7 +883,11 @@ async function checkLinks(v){if(API===null)return;const m=$('link-msg'),my=++lcN
     if(l.state==='alltrails')return many?`<p class="err-line">✗ ${who}: AllTrails doesn’t let us download tracks from a link. Please upload the GPX for this one (see below).</p>`:ALLTRAILS_FIX;
     if(l.state==='strava')return many?`<p class="err-line">✗ ${who}: Strava only lets the owner download a track. Get this one’s file with <a class="linkbtn" href="${(l.url.match(/activities\/(\d+)/)||[])[1]?'https://www.strava.com/activities/'+l.url.match(/activities\/(\d+)/)[1]+'/export_gpx':'/how-to.html#strava'}" target="_blank" rel="noopener">this download link</a> (log in to strava.com in your browser first) and upload it.</p>`:STRAVA_FIX(l.url);
     return`<p class="hint">${who}: we couldn’t check this one automatically. We’ll look at it by hand and email you if we can’t see it.</p>`});
-  box.innerHTML=lines.join('');S.linkCheck=j.links}
+  box.innerHTML=lines.join('');S.linkCheck=j.links;
+  const kt=j.links.filter(l=>l.state==='ok'&&l.pts&&l.pts.length>1);
+  if(kt.length){const pts=[];kt.forEach(l=>l.pts.forEach(p=>pts.push({lat:p[0],lon:p[1],ele:p[2],t:p[3]})));
+    await useTrack(pts,kt.map(l=>l.title).filter(t=>t&&!/\d{4}-\d\d-\d\d/.test(t)),{msg:document.createElement('p'),count:kt.length,unit:'tour',units:'tours',source:'link'})}
+  else showRoute()}
 const drop=$('drop'),file=$('file');
 drop.addEventListener('click',()=>file.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
@@ -964,13 +982,46 @@ async function useTrack(pts,names,o){wantSample='';const msg=o.msg;
   if(name!=='Your trip')$('t-title').value=name.toUpperCase().slice(0,28);
   $('t-sub').value=[pts[0].t?dateRange(pts[0].t,pts[pts.length-1].t):null,`${km.toFixed(1)} KM`,isFinite(hi)?`HIGH POINT ${Math.round(hi)} M`:null].filter(Boolean).join(' · ');
   msg.className='ok-line';msg.textContent=`${o.count} ${o.count>1?o.units:o.unit} · ${km.toFixed(1)} km${segs.length>1?` · ${segs.length} days`:''}. Looks good.`;
-  S.source=o.source;o.after&&o.after();S.gpx=toGPX(pts,name);S.pts=pts;S.gpxName=name;track('CustomizeProduct',{source:o.source});
+  S.source=o.source;o.after&&o.after();S.gpx=toGPX(pts,name);S.pts=pts;S.ptsFor=o.source;S.ptsLink=o.source==='link'?S.link:null;S.gpxName=name;showRoute();track('CustomizeProduct',{source:o.source});
   $('vload').hidden=false;let grid,ok=true;
   try{grid=o.grid||await terrain(bounds)}catch(e){ok=false;grid={...bounds,w:40,h:Math.max(8,Math.round(40*hk/wk))};grid.z=new Float32Array(grid.w*grid.h)}
   $('vload').hidden=true;
   if(ok){let mx=0;for(const v of grid.z)mx=Math.max(mx,v);const rel=mx/1000*(S.size.mm/Math.max(wk,hk));S.exag=Math.min(10,Math.max(1.2,Math.round(S.size.mm*0.22/Math.max(rel,0.1)*10)/10))}else S.exag=1.5;
   $('vnote').hidden=ok;if(!ok)$('vnote').textContent='Route loaded. You’ll see the mountains in your order confirmation.';
   S.track={name:name,grid,route:out,stops};build(false);sync()}
+/* ---------- step 1: "Your route" map, day list and gap check ---------- */
+const DAYC=['#e5322d','#1f6feb','#1a7f37','#9a6700','#8250df','#bf3989','#0a7ea4','#cf222e','#57606a','#6639ba','#116329','#953800'];
+let LF=null,rbMap=null,rbLayer=null;
+function loadLeaflet(){if(LF)return LF;LF=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+  const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=()=>ok(window.L);j.onerror=no;document.head.appendChild(j)});return LF}
+function splitDays(pts){const d=[[pts[0]]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(a.t&&b.t&&b.t-a.t>3*3600e3)d.push([]);d[d.length-1].push(b)}return d}
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+async function showRoute(){const box=$('routebox');const pts=S.pts;
+  if(!pts||S.ptsFor!==S.source||(S.source==='link'&&S.ptsLink!==S.link)){box.hidden=true;return}
+  box.hidden=false;const days=splitDays(pts);
+  const kmOf=d=>{let k=0;for(let i=1;i<d.length;i++)k+=hav(d[i-1],d[i]);return k};
+  const tot=days.reduce((a,d)=>a+kmOf(d),0);
+  $('rb-sum').textContent=`· ${days.length>1?days.length+' days · ':''}${tot.toFixed(1)} km`;
+  $('rb-days').innerHTML=days.slice(0,40).map((d,i)=>{const t=d[0].t?new Date(d[0].t):null;
+    return`<li><i style="background:${DAYC[i%DAYC.length]}">${i+1}</i><span>${days.length>1?'Day '+(i+1):'Your track'}${t?` · ${DOW[t.getDay()]} ${t.getDate()} ${MON[t.getMonth()].charAt(0)+MON[t.getMonth()].slice(1).toLowerCase()}`:''}</span><span class="km">${kmOf(d).toFixed(1)} km</span></li>`}).join('');
+  // gaps: a day ending far from where the next one starts, missing dates, or a jump inside a day
+  const w=[];for(let i=0;i<days.length-1;i++){const a=days[i][days[i].length-1],b=days[i+1][0],gap=hav(a,b);
+    if(gap>1.5)w.push(`Day ${i+1} ends ${gap.toFixed(1)} km from where day ${i+2} starts. Missing part of the walk?`);
+    if(a.t&&b.t){const dd=Math.round((new Date(b.t).setHours(0,0,0,0)-new Date(a.t).setHours(0,0,0,0))/864e5);if(dd>1)w.push(`Nothing for ${dd-1} day${dd>2?'s':''} between day ${i+1} and day ${i+2}. Rest day${dd>2?'s':''}? If not, add the missing day.`)}}
+  days.forEach((d,i)=>{for(let k=1;k<d.length;k++){const j=hav(d[k-1],d[k]);if(j>3){w.push(`${days.length>1?'Day '+(i+1):'Your track'} jumps ${j.toFixed(1)} km in one go (watch paused or lost signal?). We’ll join it with a straight line unless you send the missing part.`);break}}});
+  const gN=S.source==='link'&&S.linkCheck?S.linkCheck.filter(l=>l.site==='Garmin'&&l.state==='ok').length:0;
+  $('rb-warn').innerHTML=w.slice(0,5).map(x=>`<p class="rb-warn">${esc(x)}</p>`).join('');
+  $('rb-note').textContent=(gN?`Your Garmin link${gN>1?'s aren’t':' isn’t'} drawn here (Garmin only shows the route to signed-in users), but we’ll add ${gN>1?'them':'it'}. You’ll see the whole trip in your order confirmation. `:'')+
+    (w.length?'Fix anything that looks wrong above, or leave it and tell us in a reply to your order email.':'Check every day is here. Missing one? Add it above.');
+  let L;try{L=await loadLeaflet()}catch(e){$('rbmap').hidden=true;return}
+  $('rbmap').hidden=false;
+  if(!rbMap){rbMap=L.map('rbmap',{zoomControl:true,attributionControl:true,scrollWheelZoom:false,tap:false});rbMap.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(rbMap)}
+  if(rbLayer)rbLayer.remove();rbLayer=L.featureGroup();
+  days.forEach((d,i)=>{const c=DAYC[i%DAYC.length],step=Math.max(1,Math.floor(d.length/800));
+    L.polyline(d.filter((p,k)=>k%step===0||k===d.length-1).map(p=>[p.lat,p.lon]),{color:c,weight:4,opacity:.9}).addTo(rbLayer);
+    L.marker([d[0].lat,d[0].lon],{icon:L.divIcon({className:'',html:`<i style="display:block;width:22px;height:22px;border-radius:50%;background:${c};color:#fff;border:2px solid #fff;font:700 12px/18px sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.4)">${i+1}</i>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(rbLayer)});
+  rbLayer.addTo(rbMap);setTimeout(()=>{rbMap.invalidateSize();rbMap.fitBounds(rbLayer.getBounds(),{padding:[18,18]})},50)}
 function toGPX(pts,name){const x=s=>String(s).replace(/[<&>"]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;','"':'&quot;'}[c]));
   return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="TrackMade" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+x(name)+'</name><trkseg>\n'+
   pts.map(p=>`<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${p.ele!=null?`<ele>${(+p.ele).toFixed(1)}</ele>`:''}${p.t?`<time>${new Date(p.t).toISOString()}</time>`:''}</trkpt>`).join('\n')+'\n</trkseg></trk></gpx>\n'}
@@ -1096,7 +1147,7 @@ FONTS.forEach(f=>{const b=document.createElement('button');b.type='button';b.cla
 
 /* ---------- summary, sticky bar, checkout ---------- */
 function trackLabel(){if(S.source==='strava')return`Strava · ${S.strava.length} activit${S.strava.length>1?'ies':'y'}`;if(S.source==='file')return`${S.files} track file${S.files>1?"s":""}`;if(S.source==='link'){const us=S.link.match(/https?:\/\/\S+/gi)||[];if(!us.length)return S.link.length>34?S.link.slice(0,34)+'…':S.link;const h=u=>/garmin/i.test(u)?'Garmin':/komoot/i.test(u)?'Komoot':/strava/i.test(u)?'Strava':/alltrails/i.test(u)?'AllTrails':'Activity';const n=[...new Set(us.map(h))];return n.length===1?`${n[0]} link${us.length>1?' × '+us.length:''}`:`${us.length} links`}if(S.source.startsWith('famous:'))return S.source.slice(7);if(S.source==='later')return'Sending it after checkout';return'Not added yet'}
-function sync(){$('vnav').hidden=S.source!=='example';if(S.source!=='later')$('later').hidden=true;
+function sync(){$('vnav').hidden=S.source!=='example';if(!S.pts||S.ptsFor!==S.source||(S.source==='link'&&S.ptsLink!==S.link))$('routebox').hidden=true;if(S.source!=='later')$('later').hidden=true;
   COLOURS.forEach(c=>$('col-'+c.id).setAttribute('aria-checked',c===S.colour));$('swname').textContent=S.colour.n;
   FONTS.forEach(f=>$('fnt-'+f.id.replace(/\s/g,'')).setAttribute('aria-checked',f.id===S.font));
   const hasTrack=S.source!=='example';
