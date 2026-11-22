@@ -412,7 +412,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
     <section class="custom" id="custom">
       <div class="wide"><h2>Fully custom</h2><p>Something the steps don't cover? Describe it and we'll come back with a 3D preview and a price within 2 days.</p></div>
       <label class="field wide" for="c-what">What would you like made?<textarea id="c-what" placeholder="e.g. Our 3-month lap of Australia, both of our names on the base, with the 12 places we stopped longest marked."></textarea></label>
-      <label class="field" for="c-link">Link or route (optional)<input id="c-link" type="text" placeholder="Strava, Garmin or Komoot link, or a route name" autocomplete="off"></label>
+      <label class="field" for="c-link">Link or route (optional)<input id="c-link" type="text" placeholder="Garmin or Komoot link, or a route name" autocomplete="off"></label>
       <label class="field" for="c-email">Your email<input id="c-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
       <div class="wide"><button class="cta" id="c-send" type="button">Send request</button><div class="confirm" id="c-confirm" hidden></div></div>
     </section>
@@ -782,7 +782,7 @@ function loadSample(key,asChoice){wantSample=key;const s=SAMPLES[key];
 const DESK='open <b>%s</b> in Safari or Chrome (not the app) and log in. Tap <b>aA</b> (Safari) or <b>⋮</b> (Chrome) → <b>Request desktop site</b>';
 const SAVE='Save it to <b>Files</b> (iPhone) or <b>Downloads</b> (Android), then tap <b>Choose your file</b> below';
 const APPS={
- garmin:{tab:'link',steps:['In the Garmin Connect app, open the activity.','Tap the cog (⚙) → <b>Edit</b> → <b>Privacy</b> → <b>Everyone</b>, and save.','Tap <b>Share</b> → <b>Copy link</b>, then paste it below. Several days? Paste one link per day.'],
+ garmin:{tab:'link',steps:['In the Garmin Connect app, open the activity.','Tap the padlock 🔒 next to the date → <b>Everyone</b> → <b>Save</b>.','Tap <b>Share</b> → <b>Web Link</b> → <b>Copy</b>, then paste it below. Several days? Paste one link per day.'],
    tip:'That’s it: we download the track from the link.'},
  komoot:{tab:'link',steps:['In the Komoot app, open the tour.','Tap <b>Share</b> → <b>Copy link</b>.','Paste it below. Several days? Paste one link per day.'],
    tip:'That’s it: we download the tour from the link and check it straight away.'},
@@ -830,7 +830,7 @@ $('link').addEventListener('input',e=>{const v=e.target.value.trim();S.link=v;co
   if(!v){m.innerHTML='';if(S.source==='link')S.source='example';sync();return}
   const n=(v.match(/https?:\/\//gi)||[]).length;
   if(/garmin\.com/i.test(v)){S.source='link';m.innerHTML=`<p class="ok-line">Got it${n>1?`: ${n} links`:''}. We’ll download the track and send your order confirmation.</p>`+
-    '<p class="hint">Garmin only shares activities set to <b>Everyone</b>. In the Garmin Connect app open the activity, tap the cog (⚙) → Edit → Privacy → Everyone. Or on a computer, open it at connect.garmin.com, click the cog → <b>Export to GPX</b> and upload the file above.</p>'}
+    '<p class="hint">Garmin only shares activities set to <b>Everyone</b>. In the Garmin Connect app open the activity, tap the padlock 🔒 next to the date → <b>Everyone</b> → Save. Or on a computer, open it at connect.garmin.com, click the cog → <b>Export to GPX</b> and upload the file above.</p>'}
   else if(/strava\.(com|app\.link)/i.test(v)){S.source='link';m.innerHTML=STRAVA_FIX(v)}
   else if(/alltrails\.(com|io|page\.link)|alltrails\.app\.link/i.test(v)){S.source='link';m.innerHTML=ALLTRAILS_FIX}
   else if(LINK_RX.test(v)){S.source='link';m.innerHTML=`<p class="ok-line">Got it${n>1?`: ${n} links`:''}. We’ll download the track and send your order confirmation.</p>`}
@@ -847,7 +847,7 @@ const STRAVA_FIX=v=>{const id=((v||'').match(/strava\.com\/activities\/(\d+)/i)|
      :`<p class="hint"><button class="linkbtn" type="button" onclick="pickApp('strava')">Show me how</button></p>`)+
   `<p class="hint"><a class="linkbtn" href="/how-to.html#strava" target="_blank" rel="noopener">Step-by-step help</a> · or order now and send it later.</p>`};
 const ALLTRAILS_FIX=`<p class="err-line">AllTrails doesn’t let us download your track from a link.</p><p class="hint">Get the file instead, it takes a minute on your phone: <button class="linkbtn" type="button" onclick="pickApp('alltrails')">show me how</button> or <a class="linkbtn" href="/how-to.html#alltrails" target="_blank" rel="noopener">step-by-step help</a>. Or order now and send it later.</p>`;
-const GARMIN_FIX='In the Garmin Connect app, open the activity, tap the cog (⚙) → Edit → Privacy → <b>Everyone</b>, then paste the link again.';
+const GARMIN_FIX='In the Garmin Connect app, open the activity, tap the padlock 🔒 next to the date → <b>Everyone</b> → <b>Save</b>, then paste the link again.';
 async function checkLinks(v){if(API===null)return;const m=$('link-msg'),my=++lcN;
   let box=$('lc');if(!box){box=document.createElement('div');box.id='lc';m.appendChild(box)}
   let j;try{const r=await fetch(API+'/api/order?a=check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:v})});j=await r.json();if(!r.ok)throw 0}
@@ -1086,7 +1086,7 @@ FONTS.forEach(f=>{const b=document.createElement('button');b.type='button';b.cla
   b.innerHTML=`<b style='font:${f.css.replace('{px}','20')}'>TRAIL</b><span>${f.n}</span>`;b.addEventListener('click',()=>setFont(f.id));$('fonts').appendChild(b)});
 
 /* ---------- summary, sticky bar, checkout ---------- */
-function trackLabel(){if(S.source==='strava')return`Strava · ${S.strava.length} activit${S.strava.length>1?'ies':'y'}`;if(S.source==='file')return`${S.files} track file${S.files>1?"s":""}`;if(S.source==='link')return S.link.length>34?S.link.slice(0,34)+'…':S.link;if(S.source.startsWith('famous:'))return S.source.slice(7);if(S.source==='later')return'Sending it after checkout';return'Not added yet'}
+function trackLabel(){if(S.source==='strava')return`Strava · ${S.strava.length} activit${S.strava.length>1?'ies':'y'}`;if(S.source==='file')return`${S.files} track file${S.files>1?"s":""}`;if(S.source==='link'){const us=S.link.match(/https?:\/\/\S+/gi)||[];if(!us.length)return S.link.length>34?S.link.slice(0,34)+'…':S.link;const h=u=>/garmin/i.test(u)?'Garmin':/komoot/i.test(u)?'Komoot':/strava/i.test(u)?'Strava':/alltrails/i.test(u)?'AllTrails':'Activity';const n=[...new Set(us.map(h))];return n.length===1?`${n[0]} link${us.length>1?' × '+us.length:''}`:`${us.length} links`}if(S.source.startsWith('famous:'))return S.source.slice(7);if(S.source==='later')return'Sending it after checkout';return'Not added yet'}
 function sync(){$('vnav').hidden=S.source!=='example';if(S.source!=='later')$('later').hidden=true;
   COLOURS.forEach(c=>$('col-'+c.id).setAttribute('aria-checked',c===S.colour));$('swname').textContent=S.colour.n;
   FONTS.forEach(f=>$('fnt-'+f.id.replace(/\s/g,'')).setAttribute('aria-checked',f.id===S.font));
