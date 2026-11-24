@@ -28,6 +28,8 @@ button.red{background:var(--accent)}button.soft{background:var(--soft);color:var
 .list{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:92px 1fr auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:0 1px 0 var(--line)}
 .row:hover{box-shadow:0 0 0 1.5px var(--ink)}
+.prow{display:block!important}.prow>*{margin-top:6px}.prow>label{margin-top:0}.prow>div{display:flex;gap:6px}.prow>div input{flex:1;min-width:0}.prow .sub{display:block}.prow:hover{box-shadow:0 1px 0 var(--line)}
+#post .hint{color:var(--muted,#666);font-size:14px;line-height:1.5}#post label{font-size:13px;display:grid;gap:3px}#post .prow label{display:flex;gap:10px;align-items:center;font-size:15px;min-width:0}#post .prow .t{min-width:0}#post .prow input[type=checkbox]{width:20px;height:20px;flex:none}
 .row .ref{font:700 14px Sora,sans-serif}.row .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .sub{grid-column:2/4;color:var(--muted);font-size:13px}
 .pill{font:600 12px Sora,sans-serif;padding:4px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}
@@ -57,10 +59,21 @@ img.prev{width:100%;border-radius:10px;display:block;margin:8px 0}
     </form>
   </section>
   <section id="app" hidden>
-    <header><img src="/email-logo.png" alt="TrackMade"><div style="display:flex;gap:8px"><button class="soft" id="refresh">Refresh</button><button class="soft" id="logout">Log out</button></div></header>
+    <header><img src="/email-logo.png" alt="TrackMade"><div style="display:flex;gap:8px"><button class="soft" id="postBtn">Postage</button><button class="soft" id="refresh">Refresh</button><button class="soft" id="logout">Log out</button></div></header>
     <div class="banner" id="setup" hidden></div>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"></div>
+    <section id="post" class="card" hidden style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Postage</h2><button class="soft" id="postClose">Close</button></div>
+      <ol class="hint" style="padding-left:18px;margin:8px 0 12px">
+        <li>Tick the packed orders below and tap <b>Download MyPost file</b>.</li>
+        <li>In MyPost Business: Orders → Import CSV → choose the file → Import orders. Check each order, buy the labels and print them.</li>
+        <li>Stick each label on the right box, then paste its tracking number here and tap <b>Ship</b>. The customer gets the tracking email straight away.</li></ol>
+      <div id="postList"></div>
+      <div class="acts" style="margin-top:10px"><button class="red" id="postCsv">Download MyPost file</button></div>
+      <details style="margin-top:14px"><summary><b>Sender and box details</b> (set once, saved on this device)</summary>
+        <div id="postSet" style="display:grid;gap:8px;margin-top:10px"></div></details>
+    </section>
   </section>
   <div id="detail" hidden><div class="panel" id="panel"></div></div>
 </main>
@@ -102,6 +115,49 @@ function renderList(){const ss=TABS.find(t=>t[0]===tab)[2];const L=orders.filter
    <span class="sub">${esc(SIZE[o.size]||o.size)} · ${esc(o.customer_name||o.email)} · ${day(o.created_at)} ${due(o)?' · '+due(o):''}${prod(o)}</span></div>`).join('');
   $('list').querySelectorAll('.row').forEach(r=>r.onclick=()=>{location.hash=r.dataset.ref})}
 window.addEventListener('hashchange',openFromHash);
+/* ---------- Postage: MyPost Business import file + tracking numbers ---------- */
+const PDEF={from:{name:'',biz:'TrackMade',line1:'',suburb:'',state:'WA',postcode:'',phone:'',email:'hello@trackmade.com.au'},
+  box:{classic:{l:'',w:'',h:'',kg:''},sig:{l:'',w:'',h:'',kg:''},custom:{l:'',w:'',h:'',kg:''}}};
+function pget(){try{const j=JSON.parse(localStorage.getItem('tm_post')||'null');return j?{from:{...PDEF.from,...j.from},box:{...PDEF.box,...j.box}}:structuredClone(PDEF)}catch(e){return structuredClone(PDEF)}}
+function pput(v){try{localStorage.setItem('tm_post',JSON.stringify(v))}catch(e){}}
+const FROMF=[['name','Your name'],['biz','Business name on label'],['line1','Street address'],['suburb','Suburb'],['state','State'],['postcode','Postcode'],['phone','Phone (10 digits)'],['email','Email']];
+function renderPostSet(){const v=pget();
+  $('postSet').innerHTML=FROMF.map(([k,n])=>`<label>${n}<input data-f="${k}" value="${esc(v.from[k])}"></label>`).join('')+
+   `<p class="hint" style="margin:6px 0 0">Packed box size (cm) and weight (kg) for each model size. Measure one packed box of each.</p>`+
+   ['classic','sig','custom'].map(z=>`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end"><b style="font-size:13px">${SIZE[z]}</b>${['l','w','h','kg'].map(k=>`<label style="font-size:12px">${{l:'Length',w:'Width',h:'Height',kg:'kg'}[k]}<input data-b="${z}.${k}" inputmode="decimal" value="${esc(v.box[z][k])}"></label>`).join('')}</div>`).join('')+
+   `<div class="acts"><button class="soft" id="postSave">Save</button></div>`;
+  $('postSave').onclick=()=>{const n=pget();$('postSet').querySelectorAll('[data-f]').forEach(i=>n.from[i.dataset.f]=i.value.trim());
+    $('postSet').querySelectorAll('[data-b]').forEach(i=>{const[z,k]=i.dataset.b.split('.');n.box[z][k]=i.value.trim()});pput(n);renderPostList();$('postSave').textContent='Saved ✓';setTimeout(()=>{if($('postSave'))$('postSave').textContent='Save'},1500)}}
+function renderPostList(){const L=orders.filter(o=>o.status==='packed'),v=pget();
+  if(!L.length){$('postList').innerHTML='<div class="empty">No packed orders. Orders show here once they’re marked Packed.</div>';$('postCsv').disabled=true;return}
+  $('postCsv').disabled=false;
+  $('postList').innerHTML=L.map(o=>{const a=o.shipping_address||{},b=v.box[o.size]||v.box.custom,ok=b.l&&b.w&&b.h&&b.kg;
+    return`<div class="row prow" style="cursor:default;gap:6px;margin-bottom:8px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ref="${esc(o.ref)}" checked>
+     <span class="ref">${esc(o.ref)}</span><span class="t">${esc(o.customer_name||'')} · ${esc([a.city,a.state,a.postal_code].filter(Boolean).join(' '))}</span></label>
+     <span class="sub">${esc(SIZE[o.size]||o.size)}${ok?` · ${b.l}×${b.w}×${b.h} cm · ${b.kg} kg`:' · <b style="color:var(--accent)">box size not set</b>'}</span>
+     <div style="display:flex;gap:6px"><input data-trk="${esc(o.ref)}" placeholder="Tracking number" style="flex:1"><button class="red" data-ship="${esc(o.ref)}">Ship</button></div></div>`}).join('');
+  $('postList').querySelectorAll('[data-ship]').forEach(btn=>btn.onclick=async()=>{const ref=btn.dataset.ship,t=$('postList').querySelector(`[data-trk="${CSS.escape(ref)}"]`).value.trim();
+    if(!t){alert('Paste the tracking number first.');return}btn.disabled=true;btn.textContent='…';
+    try{await api('status',{ref,status:'shipped',tracking_number:t});await loadList();renderPostList()}catch(e){btn.disabled=false;btn.textContent='Ship';alert(e.message)}})}
+const csvq=x=>{x=String(x??'');return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+const cut=(x,n)=>String(x??'').replace(/\s+/g,' ').trim().slice(0,n);
+const digits=x=>{let d=String(x||'').replace(/\D/g,'');if(d.startsWith('61')&&d.length===11)d='0'+d.slice(2);return d};
+const MP_HEAD=['Send From Name','Send From Business Name','Send From Address Line 1','Send From Suburb','Send From State','Send From Postcode','Send From Phone Number','Send from Email Address',
+  'Deliver To Name','Deliver To Business Name','Deliver To Address Line 1','Deliver to Address Line 2','Deliver To Suburb','Deliver To State','Deliver To Postcode','Deliver To Phone Number','Deliver To Email Address',
+  'Item Packaging Type','Item Delivery Service','Item Description','Item Length','Item Width','Item Height','Item Weight','Item Dangerous Goods Flag','Signature on Delivery','Extra Cover Amount','Additional Label Information 1'];
+$('postCsv').onclick=()=>{const v=pget(),f=v.from,pick=[...$('postList').querySelectorAll('input[type=checkbox]:checked')].map(i=>i.dataset.ref);
+  const L=orders.filter(o=>pick.includes(o.ref));if(!L.length){alert('Tick at least one order.');return}
+  const miss=[];if(!f.name||!f.line1||!f.suburb||!f.state||!f.postcode)miss.push('your sender address');
+  L.forEach(o=>{const b=v.box[o.size]||v.box.custom;if(!(b.l&&b.w&&b.h&&b.kg))miss.push(`the box size for ${SIZE[o.size]||o.size}`);const a=o.shipping_address||{};if(!a.line1||!a.postal_code)miss.push(`${o.ref}'s address`)});
+  if(miss.length){alert('Missing '+[...new Set(miss)].join(', ')+'. Fill these in under “Sender and box details”.');$('postSet').parentElement.open=true;return}
+  const rows=L.map(o=>{const a=o.shipping_address||{},b=v.box[o.size]||v.box.custom;
+    return[cut(f.name,35),cut(f.biz,40),cut(f.line1,40),cut(f.suburb,30),f.state.toUpperCase(),digits(f.postcode),digits(f.phone).slice(0,10),cut(f.email,50),
+      cut(o.customer_name,35),'',cut(a.line1,40),cut(a.line2,40),cut(a.city,40),String(a.state||'').toUpperCase(),digits(a.postal_code),digits(o.phone).slice(0,20),cut(o.email,50),
+      'OWN_PACKAGING','PP',cut(`TrackMade model ${o.ref}`,50),b.l,b.w,b.h,b.kg,'NO','NO','',cut(o.ref,50)]});
+  const csv=[MP_HEAD,...rows].map(r=>r.map(csvq).join(',')).join('\r\n');
+  const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),el=document.createElement('a');el.href=u;el.download=`mypost-${new Date().toISOString().slice(0,10)}.csv`;el.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('postBtn').onclick=()=>{const p=$('post');p.hidden=!p.hidden;if(!p.hidden){renderPostSet();renderPostList();p.scrollIntoView({behavior:'smooth'});const v=pget();if(!v.from.line1)$('postSet').parentElement.open=true}};
+$('postClose').onclick=()=>{$('post').hidden=true};
 function openFromHash(){const ref=decodeURIComponent(location.hash.slice(1));if(!ref){$('detail').hidden=true;return}open(ref)}
 $('detail').onclick=e=>{if(e.target.id==='detail')history.pushState('',document.title,location.pathname),$('detail').hidden=true};
 async function open(ref){$('detail').hidden=false;$('panel').innerHTML='<p>Loading…</p>';
