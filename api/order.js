@@ -6,12 +6,19 @@
 //   POST /api/order?a=respond  {ref,t,action:'approve'|'changes',note}                 -> the order
 //   POST /api/order?a=check    {text}                                                  -> {links:[{url,site,state,title,km}]} (can we see their activity?)
 //   POST /api/order?a=pay      {ref,t}                                                 -> {url} (pay a custom request's price)
+//   GET  /api/order?a=ping                                                             -> {ok} (daily Vercel cron: keeps the free Supabase project from pausing)
 import { handle, query, json, readJson, HttpError } from '../lib/http.js';
 import * as orders from '../lib/orders.js';
 import { checkLinks } from '../lib/linkcheck.js';
+import { listOrders, live } from '../lib/db.js';
 
 export default handle(async (req, res) => {
   const a = query(req).a;
+  if (a === 'ping') {   // one tiny read a day so Supabase sees activity; returns nothing about orders
+    if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) throw new HttpError(401, 'Not allowed');
+    if (live()) await listOrders({ limit: 1 });
+    return json(res, 200, { ok: true });
+  }
   if (a === 'view' && req.method === 'GET') {
     const q = query(req);
     return json(res, 200, orders.publicView(await orders.forCustomer(q.ref, q.t)));
