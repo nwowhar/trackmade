@@ -131,6 +131,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .cta.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-bottom:12px}#sv-use:disabled{opacity:.5}
 .chip{font:500 14px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:40px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip-h{margin:14px 0 6px;font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.chip-h:first-of-type{margin-top:6px}
+.chip-about{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.45}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
 .helplink{display:inline-block;font-size:14px;margin:4px 0 2px;color:var(--ink)}
 .appchip{font:500 13px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 2px;cursor:pointer;min-height:44px;line-height:1.15}
@@ -481,20 +483,43 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
         </div>
         <div data-pane="famous" hidden>
           <p class="ok-line">No worries. Pick a famous route, or tell us your favourite.</p>
+          <p class="chip-h">Nepal</p>
           <div class="chips">
-            <button class="chip" data-s="ebc" aria-pressed="false" type="button">Everest Base Camp</button>
-            <button class="chip" data-s="annapurna" aria-pressed="false" type="button">Annapurna Circuit</button>
-            <button class="chip" data-s="abc" aria-pressed="false" type="button">Annapurna Base Camp</button>
-            <button class="chip" data-s="manaslu" aria-pressed="false" type="button">Manaslu Circuit</button>
-            <button class="chip" data-s="gokyo" aria-pressed="false" type="button">Gokyo Lakes</button>
-            <button class="chip" data-s="langtang" aria-pressed="false" type="button">Langtang Valley</button>
-            <button class="chip" data-s="mera" aria-pressed="false" type="button">Mera Peak</button>
-            <button class="chip" data-s="poonhill" aria-pressed="false" type="button">Poon Hill</button>
+            <button class="chip" data-s="ebc" aria-pressed="false" type="button">Everest Base Camp Trek</button>
+            <button class="chip" data-s="threepasses" aria-pressed="false" type="button">Everest Three Passes Trek</button>
+            <button class="chip" data-s="gokyo" aria-pressed="false" type="button">Gokyo Lakes Trek</button>
+            <button class="chip" data-s="annapurna" aria-pressed="false" type="button">Annapurna Circuit Trek</button>
+            <button class="chip" data-s="abc" aria-pressed="false" type="button">Annapurna Base Camp Trek</button>
+            <button class="chip" data-s="poonhill" aria-pressed="false" type="button">Ghorepani Poon Hill Trek</button>
+            <button class="chip" data-s="manaslu" aria-pressed="false" type="button">Manaslu Circuit Trek</button>
+            <button class="chip" data-s="langtang" aria-pressed="false" type="button">Langtang Valley Trek</button>
+            <button class="chip" data-s="mera" aria-pressed="false" type="button">Mera Peak Climb</button>
+            <button class="chip" data-s="mustang" aria-pressed="false" type="button">Upper Mustang Trek</button>
+          </div>
+          <p class="chip-h">Australia</p>
+          <div class="chips">
+            <button class="chip" data-s="bibbulmun" aria-pressed="false" type="button">Bibbulmun Track</button>
+            <button class="chip" data-s="c2c" aria-pressed="false" type="button">Cape to Cape Track</button>
+            <button class="chip" data-s="larapinta" aria-pressed="false" type="button">Larapinta Trail</button>
+            <button class="chip" data-s="overland" aria-pressed="false" type="button">Overland Track</button>
+            <button class="chip" data-s="heysen" aria-pressed="false" type="button">Heysen Trail</button>
+            <button class="chip" data-s="aawt" aria-pressed="false" type="button">Australian Alps Walking Track</button>
+            <button class="chip" data-s="munda" aria-pressed="false" type="button">Munda Biddi Trail</button>
+            <button class="chip" data-s="kosci" aria-pressed="false" type="button">Mt Kosciuszko</button>
+          </div>
+          <p class="chip-h">Rest of the world</p>
+          <div class="chips">
             <button class="chip" data-s="kili" aria-pressed="false" type="button">Kilimanjaro</button>
+            <button class="chip" data-s="kokoda" aria-pressed="false" type="button">Kokoda Track</button>
+            <button class="chip" data-s="tmb" aria-pressed="false" type="button">Tour du Mont Blanc</button>
+            <button class="chip" data-s="inca" aria-pressed="false" type="button">Inca Trail</button>
+          </div>
+          <p class="chip-h">Races and road trips</p>
+          <div class="chips">
             <button class="chip" data-s="chicago" aria-pressed="false" type="button">Chicago Marathon</button>
             <button class="chip" data-s="lap" aria-pressed="false" type="button">Lap of Australia</button>
-            <button class="chip" data-s="bibbulmun" aria-pressed="false" type="button">Bibbulmun Track</button><button class="chip" data-s="heysen" aria-pressed="false" type="button">Heysen Trail</button><button class="chip" data-s="overland" aria-pressed="false" type="button">Overland Track</button><button class="chip" data-s="larapinta" aria-pressed="false" type="button">Larapinta Trail</button><button class="chip" data-s="c2c" aria-pressed="false" type="button">Cape to Cape</button><button class="chip" data-s="aawt" aria-pressed="false" type="button">Australian Alps Walking Track</button><button class="chip" data-s="munda" aria-pressed="false" type="button">Munda Biddi</button><button class="chip" data-s="kokoda" aria-pressed="false" type="button">Kokoda Track</button><button class="chip" data-s="tmb" aria-pressed="false" type="button">Tour du Mont Blanc</button><button class="chip" data-s="inca" aria-pressed="false" type="button">Inca Trail</button><button class="chip" data-s="kosci" aria-pressed="false" type="button">Mt Kosciuszko</button>
           </div>
+          <p class="chip-about" id="chip-about" hidden></p>
           <label class="field" for="routeReq">Can't see yours? Type any trail, ride, race or track and we'll build it
             <input id="routeReq" type="text" placeholder="e.g. Bibbulmun Track, Albany to Walpole, 3–9 March" autocomplete="off"></label>
           <p class="hint">We build it from the official route and send an order confirmation with the 3D model before we make it.</p>
@@ -781,6 +806,7 @@ const CACHE={};
 /* Famous routes: the default one is in the page; the rest load when picked (keeps the page light on phones). */
 let wantSample='';
 function loadSample(key,asChoice){wantSample=key;const s=SAMPLES[key];
+  if(asChoice&&s.about){const ab=$('chip-about'),c=document.querySelector(`.chip[data-s="${key}"]`);ab.hidden=false;ab.innerHTML=`<b>${esc(s.name)}</b>: ${esc(s.about)}`;if(c)c.parentElement.after(ab)}
   if(!s.grid){document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',!!(asChoice&&c.dataset.s===key)));
     fetch('/samples/'+key+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(full=>{Object.assign(s,full);if(wantSample===key)loadSample(key,asChoice)})
       .catch(()=>{$('vnote').hidden=false;$('vnote').textContent='Couldn’t load the preview. Your order confirmation will show the '+s.name+'.'});return}

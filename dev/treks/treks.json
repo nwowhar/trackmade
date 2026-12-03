@@ -416,5 +416,156 @@
     "exact"
    ]
   ]
+ },
+ "threepasses": {
+  "name": "Everest Three Passes Trek",
+  "title": "EVEREST THREE PASSES",
+  "region": "Khumbu, Nepal",
+  "days": 18,
+  "hi": 5535,
+  "radius": 0.04,
+  "exag": 1.4,
+  "sub": "KONGMA LA  \u00b7  CHO LA  \u00b7  RENJO LA  \u00b7  {km} KM",
+  "way": [
+   [
+    "Lukla",
+    27.687,
+    86.731
+   ],
+   [
+    "Phakding",
+    27.74,
+    86.713,
+    "via"
+   ],
+   [
+    "Namche Bazaar",
+    27.805,
+    86.713
+   ],
+   [
+    "Tengboche",
+    27.836,
+    86.764
+   ],
+   [
+    "Dingboche",
+    27.892,
+    86.83
+   ],
+   [
+    "Chhukung",
+    27.905,
+    86.871
+   ],
+   [
+    "Kongma La",
+    27.9297,
+    86.8362,
+    "exact"
+   ],
+   [
+    "Lobuche",
+    27.948,
+    86.81
+   ],
+   [
+    "Dzongla",
+    27.943,
+    86.782
+   ],
+   [
+    "Cho La",
+    27.963,
+    86.753,
+    "pass"
+   ],
+   [
+    "Thangnak",
+    27.968,
+    86.725,
+    "via"
+   ],
+   [
+    "Gokyo",
+    27.953,
+    86.694
+   ],
+   [
+    "Renjo La",
+    27.96,
+    86.638,
+    "pass"
+   ],
+   [
+    "Lungden",
+    27.919,
+    86.618
+   ],
+   [
+    "Thame",
+    27.832,
+    86.652
+   ],
+   [
+    "Namche Bazaar",
+    27.805,
+    86.713,
+    "via"
+   ],
+   [
+    "Lukla",
+    27.687,
+    86.731,
+    "via"
+   ]
+  ]
+ },
+ "mustang": {
+  "name": "Upper Mustang Trek",
+  "title": "UPPER MUSTANG",
+  "region": "Mustang, Nepal",
+  "days": 12,
+  "hi": null,
+  "radius": 0.08,
+  "exag": 1.6,
+  "sub": "JOMSOM TO LO MANTHANG  \u00b7  {km} KM",
+  "way": [
+   [
+    "Jomsom",
+    28.781,
+    83.723
+   ],
+   [
+    "Kagbeni",
+    28.834,
+    83.785
+   ],
+   [
+    "Chele",
+    28.939,
+    83.8
+   ],
+   [
+    "Syangboche",
+    29.002,
+    83.84
+   ],
+   [
+    "Ghami",
+    29.054,
+    83.877
+   ],
+   [
+    "Tsarang",
+    29.103,
+    83.946
+   ],
+   [
+    "Lo Manthang",
+    29.1826,
+    83.9577
+   ]
+  ]
  }
 }

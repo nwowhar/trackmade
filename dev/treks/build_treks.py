@@ -162,6 +162,27 @@ def build(key, t):
         'km': round(km, 1), 'days': t['days'], 'hi': hi, 'region': t['region'], 'exag': t.get('exag', 1.5),
     }
     json.dump(rec, open(os.path.join(OUT, key + '.json'), 'w'), separators=(',', ':'))
+    # full-resolution GPX + stop distances for TrackMade Studio's route library
+    cum = [0.0]
+    for i in range(1, len(route)): cum.append(cum[-1] + hav(route[i - 1], route[i]))
+    def km_at(p):
+        j = min(range(len(route)), key=lambda i: (route[i][0] - p[0]) ** 2 + (route[i][1] - p[1]) ** 2)
+        return round(cum[j], 1)
+    lib_stops, last = [], -1.0
+    for (n, p), r in zip(pts_named, rough):
+        if len(r) > 3 and r[-1] == 'via': continue
+        k = km_at(p) if lib_stops else 0.0
+        if k < last: k = last
+        lib_stops.append([n, k]); last = k
+    lib_stops[-1][1] = round(cum[-1], 1) if rough[-1][-1] != 'via' and km_at(pts_named[-1][1]) > cum[-1] - 1 else lib_stops[-1][1]
+    with open(os.path.join(OUT, key + '.gpx'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="TrackMade route library (OSM trails via BRouter)" xmlns="http://www.topografix.com/GPX/1/1">\n')
+        f.write(f'<trk><name>{t["name"]}</name>\n<trkseg>\n')
+        for la, lo, el in route:
+            f.write(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}">' + (f'<ele>{el:.0f}</ele>' if el is not None else '') + '</trkpt>\n')
+        f.write('</trkseg>\n</trk>\n</gpx>\n')
+    json.dump({'name': t['name'] + ' (Nepal)', 'title': t['title'], 'subtitle': t['sub'].format(km=f'{cum[-1]:.0f}', hi=hi).replace('  ·  ', '   '),
+               'stops': lib_stops, 'pad': 6}, open(os.path.join(OUT, key + '.lib.json'), 'w'), indent=1)
     # quick look: hillshade + route
     gy, gx = np.gradient(Z); shade = np.clip(0.6 + (gx - gy) / (np.abs(gx).max() + 1e-9) * 2.5, 0, 1)
     img = Image.fromarray((np.dstack([shade] * 3) * 220).astype('uint8')).resize((Z.shape[1] * 3, Z.shape[0] * 3))
