@@ -567,5 +567,1531 @@
     83.9577
    ]
   ]
+ },
+ "threecapes": {
+  "name": "Three Capes Track",
+  "title": "THREE CAPES TRACK",
+  "region": "Tasman Peninsula, Tasmania",
+  "days": 4,
+  "radius": 0.03,
+  "exag": 1.6,
+  "sub": "DENMANS COVE TO FORTESCUE BAY  \u00b7  48 KM",
+  "way": [
+   [
+    "Denmans Cove",
+    -43.149,
+    147.87
+   ],
+   [
+    "Surveyors Hut",
+    -43.165,
+    147.905
+   ],
+   [
+    "Munro Hut",
+    -43.194,
+    147.934
+   ],
+   [
+    "Cape Pillar",
+    -43.228,
+    147.96
+   ],
+   [
+    "Munro Hut",
+    -43.194,
+    147.934,
+    "via"
+   ],
+   [
+    "Retakunna Hut",
+    -43.159,
+    147.952
+   ],
+   [
+    "Mount Fortescue",
+    -43.145,
+    147.962
+   ],
+   [
+    "Cape Hauy",
+    -43.138,
+    147.993
+   ],
+   [
+    "Fortescue Bay",
+    -43.124,
+    147.968
+   ]
+  ]
+ },
+ "greatocean": {
+  "name": "Great Ocean Walk",
+  "title": "GREAT OCEAN WALK",
+  "region": "Victoria",
+  "days": 8,
+  "radius": 0.04,
+  "exag": 2.0,
+  "sub": "APOLLO BAY TO THE TWELVE APOSTLES  \u00b7  110 KM",
+  "way": [
+   [
+    "Apollo Bay",
+    -38.757,
+    143.672
+   ],
+   [
+    "Elliot Ridge",
+    -38.78,
+    143.63
+   ],
+   [
+    "Blanket Bay",
+    -38.827,
+    143.585
+   ],
+   [
+    "Cape Otway Lightstation",
+    -38.857,
+    143.512
+   ],
+   [
+    "Aire River",
+    -38.8,
+    143.48
+   ],
+   [
+    "Johanna Beach",
+    -38.765,
+    143.38
+   ],
+   [
+    "Ryans Den",
+    -38.735,
+    143.29
+   ],
+   [
+    "Devils Kitchen",
+    -38.705,
+    143.22
+   ],
+   [
+    "Twelve Apostles",
+    -38.665,
+    143.105
+   ]
+  ],
+  "wmt": 1951913
+ },
+ "thorsborne": {
+  "name": "Thorsborne Trail",
+  "title": "THORSBORNE TRAIL",
+  "region": "Hinchinbrook Island, Queensland",
+  "days": 4,
+  "radius": 0.04,
+  "exag": 1.4,
+  "sub": "RAMSAY BAY TO GEORGE POINT  \u00b7  32 KM",
+  "way": [
+   [
+    "Ramsay Bay",
+    -18.26,
+    146.235
+   ],
+   [
+    "Little Ramsay Bay",
+    -18.285,
+    146.25
+   ],
+   [
+    "Zoe Bay",
+    -18.385,
+    146.295
+   ],
+   [
+    "Mulligan Falls",
+    -18.43,
+    146.28
+   ],
+   [
+    "George Point",
+    -18.505,
+    146.295
+   ]
+  ],
+  "wmt": 19347052
+ },
+ "jatbula": {
+  "name": "Jatbula Trail",
+  "title": "JATBULA TRAIL",
+  "region": "Nitmiluk, Northern Territory",
+  "days": 5,
+  "radius": 0.05,
+  "exag": 3.0,
+  "sub": "NITMILUK GORGE TO LELIYN  \u00b7  62 KM",
+  "way": [
+   [
+    "Nitmiluk Visitor Centre",
+    -14.317,
+    132.42
+   ],
+   [
+    "Biddlecombe Cascades",
+    -14.27,
+    132.39
+   ],
+   [
+    "Crystal Falls",
+    -14.23,
+    132.35
+   ],
+   [
+    "17 Mile Falls",
+    -14.19,
+    132.3
+   ],
+   [
+    "Sandy Camp",
+    -14.17,
+    132.24
+   ],
+   [
+    "Leliyn",
+    -14.183,
+    132.187
+   ]
+  ],
+  "wmt": 14531438
+ },
+ "sixfoot": {
+  "name": "Six Foot Track",
+  "title": "SIX FOOT TRACK",
+  "region": "Blue Mountains, NSW",
+  "days": 3,
+  "radius": 0.04,
+  "exag": 1.5,
+  "sub": "KATOOMBA TO JENOLAN CAVES  \u00b7  45 KM",
+  "way": [
+   [
+    "Explorers Tree",
+    -33.7065,
+    150.283
+   ],
+   [
+    "Megalong Valley",
+    -33.75,
+    150.23
+   ],
+   [
+    "Coxs River",
+    -33.79,
+    150.16
+   ],
+   [
+    "Black Range",
+    -33.815,
+    150.07
+   ],
+   [
+    "Jenolan Caves",
+    -33.8205,
+    150.0215
+   ]
+  ],
+  "wmt": 3735948
+ },
+ "grampians": {
+  "name": "Grampians Peaks Trail",
+  "title": "GRAMPIANS PEAKS TRAIL",
+  "region": "Gariwerd, Victoria",
+  "days": 13,
+  "radius": 0.05,
+  "exag": 2.2,
+  "sub": "MT ZERO TO DUNKELD  \u00b7  160 KM",
+  "way": [
+   [
+    "Mt Zero",
+    -36.874,
+    142.369
+   ],
+   [
+    "Barigar",
+    -36.99,
+    142.44,
+    "via"
+   ],
+   [
+    "Halls Gap",
+    -37.137,
+    142.519
+   ],
+   [
+    "The Pinnacle",
+    -37.16,
+    142.49,
+    "via"
+   ],
+   [
+    "Mount William",
+    -37.295,
+    142.602
+   ],
+   [
+    "Serra Range",
+    -37.4,
+    142.45,
+    "via"
+   ],
+   [
+    "Mount Abrupt",
+    -37.57,
+    142.32
+   ],
+   [
+    "Dunkeld",
+    -37.65,
+    142.342
+   ]
+  ]
+ },
+ "milford": {
+  "name": "Milford Track",
+  "title": "MILFORD TRACK",
+  "region": "Fiordland, New Zealand",
+  "days": 4,
+  "hi": 1154,
+  "radius": 0.05,
+  "exag": 1.3,
+  "sub": "GLADE WHARF TO SANDFLY POINT  \u00b7  53.5 KM  \u00b7  MACKINNON PASS 1154 M",
+  "way": [
+   [
+    "Glade Wharf",
+    -44.967,
+    167.933
+   ],
+   [
+    "Clinton Hut",
+    -44.93,
+    167.91
+   ],
+   [
+    "Mintaro Hut",
+    -44.81,
+    167.79
+   ],
+   [
+    "Mackinnon Pass",
+    -44.796,
+    167.775,
+    "pass"
+   ],
+   [
+    "Dumpling Hut",
+    -44.76,
+    167.79
+   ],
+   [
+    "Sandfly Point",
+    -44.666,
+    167.933
+   ]
+  ]
+ },
+ "routeburn": {
+  "name": "Routeburn Track",
+  "title": "ROUTEBURN TRACK",
+  "region": "Fiordland, New Zealand",
+  "days": 3,
+  "hi": 1255,
+  "radius": 0.04,
+  "exag": 1.3,
+  "sub": "ROUTEBURN SHELTER TO THE DIVIDE  \u00b7  33 KM  \u00b7  HARRIS SADDLE 1255 M",
+  "way": [
+   [
+    "Routeburn Shelter",
+    -44.722,
+    168.274
+   ],
+   [
+    "Routeburn Falls Hut",
+    -44.735,
+    168.218
+   ],
+   [
+    "Harris Saddle",
+    -44.757,
+    168.2,
+    "pass"
+   ],
+   [
+    "Lake Mackenzie Hut",
+    -44.768,
+    168.17
+   ],
+   [
+    "The Divide",
+    -44.825,
+    168.118
+   ]
+  ]
+ },
+ "kepler": {
+  "name": "Kepler Track",
+  "title": "KEPLER TRACK",
+  "region": "Fiordland, New Zealand",
+  "days": 4,
+  "radius": 0.05,
+  "exag": 1.3,
+  "sub": "LAKE TE ANAU LOOP  \u00b7  60 KM",
+  "way": [
+   [
+    "Kepler Track Car Park",
+    -45.434,
+    167.693
+   ],
+   [
+    "Luxmore Hut",
+    -45.387,
+    167.607
+   ],
+   [
+    "Mount Luxmore",
+    -45.387,
+    167.58,
+    "pass"
+   ],
+   [
+    "Iris Burn Hut",
+    -45.42,
+    167.53
+   ],
+   [
+    "Moturau Hut",
+    -45.48,
+    167.62
+   ],
+   [
+    "Rainbow Reach",
+    -45.46,
+    167.67
+   ],
+   [
+    "Kepler Track Car Park",
+    -45.434,
+    167.693,
+    "via"
+   ]
+  ]
+ },
+ "tongariro": {
+  "name": "Tongariro Alpine Crossing",
+  "title": "TONGARIRO ALPINE CROSSING",
+  "region": "Tongariro, New Zealand",
+  "days": 1,
+  "hi": 1886,
+  "radius": 0.03,
+  "exag": 1.4,
+  "sub": "MANGATEPOPO TO KETETAHI  \u00b7  19.4 KM  \u00b7  RED CRATER 1886 M",
+  "way": [
+   [
+    "Mangatepopo Car Park",
+    -39.146,
+    175.58
+   ],
+   [
+    "Soda Springs",
+    -39.135,
+    175.608
+   ],
+   [
+    "Red Crater",
+    -39.13,
+    175.642,
+    "pass"
+   ],
+   [
+    "Emerald Lakes",
+    -39.127,
+    175.651
+   ],
+   [
+    "Ketetahi Car Park",
+    -39.079,
+    175.661
+   ]
+  ]
+ },
+ "abeltasman": {
+  "name": "Abel Tasman Coast Track",
+  "title": "ABEL TASMAN COAST TRACK",
+  "region": "Abel Tasman, New Zealand",
+  "days": 4,
+  "radius": 0.04,
+  "exag": 2.0,
+  "sub": "MARAHAU TO WAINUI  \u00b7  60 KM",
+  "way": [
+   [
+    "Marahau",
+    -41.004,
+    173.004
+   ],
+   [
+    "Anchorage",
+    -40.964,
+    173.028
+   ],
+   [
+    "Bark Bay",
+    -40.92,
+    173.05
+   ],
+   [
+    "Awaroa",
+    -40.855,
+    173.03
+   ],
+   [
+    "Totaranui",
+    -40.825,
+    173.007
+   ],
+   [
+    "Wainui",
+    -40.818,
+    172.965
+   ]
+  ],
+  "wmt": 5987159
+ },
+ "wtrek": {
+  "name": "Torres del Paine W Trek",
+  "title": "TORRES DEL PAINE W TREK",
+  "region": "Patagonia, Chile",
+  "days": 5,
+  "radius": 0.05,
+  "exag": 1.4,
+  "sub": "BASE LAS TORRES TO GREY GLACIER  \u00b7  80 KM",
+  "way": [
+   [
+    "Mirador Base Las Torres",
+    -50.942,
+    -72.969
+   ],
+   [
+    "Refugio Chileno",
+    -50.965,
+    -72.933
+   ],
+   [
+    "Refugio Central",
+    -50.974,
+    -72.87
+   ],
+   [
+    "Los Cuernos",
+    -51.025,
+    -73.0
+   ],
+   [
+    "Mirador Britanico",
+    -50.967,
+    -73.082
+   ],
+   [
+    "Paine Grande",
+    -51.065,
+    -73.114
+   ],
+   [
+    "Refugio Grey",
+    -50.985,
+    -73.215
+   ]
+  ]
+ },
+ "ocircuit": {
+  "name": "Torres del Paine O Circuit",
+  "title": "TORRES DEL PAINE O CIRCUIT",
+  "region": "Patagonia, Chile",
+  "days": 8,
+  "hi": 1241,
+  "radius": 0.06,
+  "exag": 1.4,
+  "sub": "FULL LOOP OVER JOHN GARDNER PASS  \u00b7  110 KM",
+  "way": [
+   [
+    "Refugio Central",
+    -50.974,
+    -72.87
+   ],
+   [
+    "Seron",
+    -50.91,
+    -72.87
+   ],
+   [
+    "Dickson",
+    -50.848,
+    -73.1
+   ],
+   [
+    "Los Perros",
+    -50.915,
+    -73.17
+   ],
+   [
+    "John Gardner Pass",
+    -50.93,
+    -73.2,
+    "pass"
+   ],
+   [
+    "Refugio Grey",
+    -50.985,
+    -73.215
+   ],
+   [
+    "Paine Grande",
+    -51.065,
+    -73.114
+   ],
+   [
+    "Los Cuernos",
+    -51.025,
+    -73.0
+   ],
+   [
+    "Refugio Central",
+    -50.974,
+    -72.87,
+    "via"
+   ]
+  ]
+ },
+ "salkantay": {
+  "name": "Salkantay Trek",
+  "title": "SALKANTAY TREK",
+  "region": "Cusco, Peru",
+  "days": 5,
+  "hi": 4600,
+  "radius": 0.05,
+  "exag": 1.3,
+  "sub": "SORAYPAMPA TO MACHU PICCHU  \u00b7  SALKANTAY PASS 4600 M",
+  "way": [
+   [
+    "Soraypampa",
+    -13.394,
+    -72.57
+   ],
+   [
+    "Salkantay Pass",
+    -13.34856,
+    -72.56342,
+    "exact"
+   ],
+   [
+    "Collpapampa",
+    -13.3184,
+    -72.6692,
+    "exact"
+   ],
+   [
+    "Chaullay",
+    -13.3248,
+    -72.665,
+    "via"
+   ],
+   [
+    "La Playa",
+    -13.228,
+    -72.628,
+    "exact"
+   ],
+   [
+    "Llactapata",
+    -13.175,
+    -72.58
+   ],
+   [
+    "Hidroelectrica",
+    -13.18,
+    -72.56
+   ],
+   [
+    "Aguas Calientes",
+    -13.155,
+    -72.525
+   ],
+   [
+    "Machu Picchu",
+    -13.1631,
+    -72.545,
+    "exact"
+   ]
+  ]
+ },
+ "huayhuash": {
+  "name": "Huayhuash Circuit",
+  "title": "HUAYHUASH CIRCUIT",
+  "region": "Cordillera Huayhuash, Peru",
+  "days": 10,
+  "radius": 0.06,
+  "exag": 1.2,
+  "sub": "CORDILLERA HUAYHUASH LOOP  \u00b7  130 KM",
+  "way": [
+   [
+    "Quartelhuain",
+    -10.195,
+    -76.94
+   ],
+   [
+    "Cacanan Pass",
+    -10.215,
+    -76.88,
+    "pass"
+   ],
+   [
+    "Janca",
+    -10.25,
+    -76.87
+   ],
+   [
+    "Carhuacocha",
+    -10.28,
+    -76.83
+   ],
+   [
+    "Siula Punta",
+    -10.31,
+    -76.84,
+    "pass"
+   ],
+   [
+    "Huayhuash",
+    -10.33,
+    -76.87
+   ],
+   [
+    "Viconga",
+    -10.365,
+    -76.86
+   ],
+   [
+    "Punta Cuyoc",
+    -10.36,
+    -76.91,
+    "pass"
+   ],
+   [
+    "Huayllapa",
+    -10.33,
+    -76.97
+   ],
+   [
+    "Tapush",
+    -10.265,
+    -76.97
+   ],
+   [
+    "Quartelhuain",
+    -10.195,
+    -76.94,
+    "via"
+   ]
+  ],
+  "wmt": 1112639
+ },
+ "hauteroute": {
+  "name": "Walker's Haute Route",
+  "title": "WALKER'S HAUTE ROUTE",
+  "region": "France & Switzerland",
+  "days": 12,
+  "radius": 0.05,
+  "exag": 1.1,
+  "sub": "CHAMONIX TO ZERMATT  \u00b7  200 KM",
+  "way": [
+   [
+    "Chamonix",
+    45.9237,
+    6.8694
+   ],
+   [
+    "Argentiere",
+    45.98,
+    6.927
+   ],
+   [
+    "Trient",
+    46.056,
+    6.995
+   ],
+   [
+    "Champex",
+    46.031,
+    7.115
+   ],
+   [
+    "Le Chable",
+    46.079,
+    7.212
+   ],
+   [
+    "Cabane du Mont Fort",
+    46.083,
+    7.308
+   ],
+   [
+    "Arolla",
+    46.025,
+    7.482
+   ],
+   [
+    "Les Hauderes",
+    46.088,
+    7.505
+   ],
+   [
+    "Zinal",
+    46.134,
+    7.625
+   ],
+   [
+    "Gruben",
+    46.212,
+    7.703
+   ],
+   [
+    "St Niklaus",
+    46.177,
+    7.803
+   ],
+   [
+    "Zermatt",
+    46.0207,
+    7.7491
+   ]
+  ]
+ },
+ "whw": {
+  "name": "West Highland Way",
+  "title": "WEST HIGHLAND WAY",
+  "region": "Scotland",
+  "days": 7,
+  "radius": 0.04,
+  "exag": 1.5,
+  "sub": "MILNGAVIE TO FORT WILLIAM  \u00b7  154 KM",
+  "way": [
+   [
+    "Milngavie",
+    55.942,
+    -4.317
+   ],
+   [
+    "Drymen",
+    56.064,
+    -4.452
+   ],
+   [
+    "Rowardennan",
+    56.155,
+    -4.642
+   ],
+   [
+    "Inversnaid",
+    56.242,
+    -4.688
+   ],
+   [
+    "Inverarnan",
+    56.329,
+    -4.717
+   ],
+   [
+    "Tyndrum",
+    56.436,
+    -4.713
+   ],
+   [
+    "Bridge of Orchy",
+    56.516,
+    -4.768
+   ],
+   [
+    "Kingshouse",
+    56.646,
+    -4.86
+   ],
+   [
+    "Kinlochleven",
+    56.714,
+    -4.964
+   ],
+   [
+    "Fort William",
+    56.819,
+    -5.105
+   ]
+  ]
+ },
+ "camino": {
+  "name": "Camino de Santiago (Camino Frances)",
+  "title": "CAMINO DE SANTIAGO",
+  "region": "Spain",
+  "days": 33,
+  "radius": 0.05,
+  "exag": 1.5,
+  "sub": "SAINT-JEAN-PIED-DE-PORT TO SANTIAGO  \u00b7  780 KM",
+  "way": [
+   [
+    "Saint-Jean-Pied-de-Port",
+    43.163,
+    -1.238
+   ],
+   [
+    "Roncesvalles",
+    43.009,
+    -1.319
+   ],
+   [
+    "Pamplona",
+    42.818,
+    -1.644
+   ],
+   [
+    "Puente la Reina",
+    42.672,
+    -1.815
+   ],
+   [
+    "Estella",
+    42.671,
+    -2.031
+   ],
+   [
+    "Logrono",
+    42.466,
+    -2.445
+   ],
+   [
+    "Najera",
+    42.416,
+    -2.733
+   ],
+   [
+    "Santo Domingo de la Calzada",
+    42.44,
+    -2.953
+   ],
+   [
+    "Burgos",
+    42.341,
+    -3.704
+   ],
+   [
+    "Castrojeriz",
+    42.289,
+    -4.138
+   ],
+   [
+    "Fromista",
+    42.267,
+    -4.406
+   ],
+   [
+    "Carrion de los Condes",
+    42.338,
+    -4.602
+   ],
+   [
+    "Sahagun",
+    42.371,
+    -5.03
+   ],
+   [
+    "Leon",
+    42.599,
+    -5.567
+   ],
+   [
+    "Astorga",
+    42.457,
+    -6.056
+   ],
+   [
+    "Ponferrada",
+    42.546,
+    -6.59
+   ],
+   [
+    "O Cebreiro",
+    42.708,
+    -7.043
+   ],
+   [
+    "Sarria",
+    42.781,
+    -7.414
+   ],
+   [
+    "Portomarin",
+    42.807,
+    -7.616
+   ],
+   [
+    "Melide",
+    42.914,
+    -8.015
+   ],
+   [
+    "Santiago de Compostela",
+    42.8805,
+    -8.5457
+   ]
+  ]
+ },
+ "laugavegur": {
+  "name": "Laugavegur Trail",
+  "title": "LAUGAVEGUR TRAIL",
+  "region": "Iceland",
+  "days": 4,
+  "radius": 0.05,
+  "exag": 1.5,
+  "sub": "LANDMANNALAUGAR TO THORSMORK  \u00b7  55 KM",
+  "way": [
+   [
+    "Landmannalaugar",
+    63.991,
+    -19.061
+   ],
+   [
+    "Hrafntinnusker",
+    63.933,
+    -19.168
+   ],
+   [
+    "Alftavatn",
+    63.857,
+    -19.227
+   ],
+   [
+    "Emstrur",
+    63.766,
+    -19.374
+   ],
+   [
+    "Thorsmork",
+    63.683,
+    -19.516
+   ]
+  ]
+ },
+ "gr20": {
+  "name": "GR20",
+  "title": "GR20",
+  "region": "Corsica, France",
+  "days": 15,
+  "radius": 0.04,
+  "exag": 1.2,
+  "sub": "CALENZANA TO CONCA  \u00b7  180 KM",
+  "way": [
+   [
+    "Calenzana",
+    42.508,
+    8.855
+   ],
+   [
+    "Refuge d'Ortu di u Piobbu",
+    42.475,
+    8.868
+   ],
+   [
+    "Refuge de Carrozzu",
+    42.432,
+    8.915
+   ],
+   [
+    "Haut Asco",
+    42.417,
+    8.923
+   ],
+   [
+    "Refuge de Tighjettu",
+    42.39,
+    8.923
+   ],
+   [
+    "Refuge de Ciottulu di i Mori",
+    42.36,
+    8.923
+   ],
+   [
+    "Refuge de Manganu",
+    42.237,
+    8.953
+   ],
+   [
+    "Refuge de Petra Piana",
+    42.228,
+    9.024
+   ],
+   [
+    "Vizzavona",
+    42.127,
+    9.137
+   ],
+   [
+    "Refuge de Capanelle",
+    42.064,
+    9.173
+   ],
+   [
+    "Refuge d'Usciolu",
+    41.937,
+    9.197
+   ],
+   [
+    "Refuge d'Asinau",
+    41.83,
+    9.228
+   ],
+   [
+    "Refuge de Paliri",
+    41.771,
+    9.266
+   ],
+   [
+    "Conca",
+    41.734,
+    9.343
+   ]
+  ]
+ },
+ "altavia1": {
+  "name": "Alta Via 1",
+  "title": "ALTA VIA 1",
+  "region": "Dolomites, Italy",
+  "days": 10,
+  "radius": 0.04,
+  "exag": 1.2,
+  "sub": "LAGO DI BRAIES TO BELLUNO  \u00b7  120 KM",
+  "way": [
+   [
+    "Lago di Braies",
+    46.695,
+    12.085
+   ],
+   [
+    "Rifugio Biella",
+    46.656,
+    12.077
+   ],
+   [
+    "Rifugio Fanes",
+    46.627,
+    12.017
+   ],
+   [
+    "Rifugio Lagazuoi",
+    46.528,
+    12.008
+   ],
+   [
+    "Rifugio Nuvolau",
+    46.513,
+    12.051
+   ],
+   [
+    "Passo Giau",
+    46.483,
+    12.053
+   ],
+   [
+    "Rifugio Coldai",
+    46.389,
+    12.039
+   ],
+   [
+    "Rifugio Vazzoler",
+    46.353,
+    12.069
+   ],
+   [
+    "Passo Duran",
+    46.311,
+    12.083
+   ],
+   [
+    "Rifugio Pramperet",
+    46.265,
+    12.129
+   ],
+   [
+    "La Pissa",
+    46.203,
+    12.189
+   ],
+   [
+    "Belluno",
+    46.142,
+    12.217
+   ]
+  ]
+ },
+ "c2cengland": {
+  "name": "Coast to Coast Walk",
+  "title": "COAST TO COAST WALK",
+  "region": "England",
+  "days": 14,
+  "radius": 0.04,
+  "exag": 2.0,
+  "sub": "ST BEES TO ROBIN HOOD'S BAY  \u00b7  300 KM",
+  "way": [
+   [
+    "St Bees",
+    54.493,
+    -3.593
+   ],
+   [
+    "Ennerdale Bridge",
+    54.526,
+    -3.445
+   ],
+   [
+    "Rosthwaite",
+    54.526,
+    -3.149
+   ],
+   [
+    "Grasmere",
+    54.458,
+    -3.024
+   ],
+   [
+    "Patterdale",
+    54.541,
+    -2.937
+   ],
+   [
+    "Shap",
+    54.53,
+    -2.681
+   ],
+   [
+    "Kirkby Stephen",
+    54.472,
+    -2.349
+   ],
+   [
+    "Keld",
+    54.406,
+    -2.168
+   ],
+   [
+    "Reeth",
+    54.387,
+    -1.942
+   ],
+   [
+    "Richmond",
+    54.403,
+    -1.737
+   ],
+   [
+    "Danby Wiske",
+    54.372,
+    -1.477
+   ],
+   [
+    "Ingleby Cross",
+    54.411,
+    -1.315
+   ],
+   [
+    "Clay Bank",
+    54.43,
+    -1.148
+   ],
+   [
+    "Glaisdale",
+    54.44,
+    -0.802
+   ],
+   [
+    "Grosmont",
+    54.436,
+    -0.724
+   ],
+   [
+    "Robin Hood's Bay",
+    54.434,
+    -0.533
+   ]
+  ]
+ },
+ "jmt": {
+  "name": "John Muir Trail",
+  "title": "JOHN MUIR TRAIL",
+  "region": "California, USA",
+  "days": 21,
+  "hi": 4421,
+  "radius": 0.05,
+  "exag": 1.1,
+  "sub": "YOSEMITE TO MOUNT WHITNEY  \u00b7  340 KM  \u00b7  4421 M",
+  "way": [
+   [
+    "Happy Isles",
+    37.732,
+    -119.558
+   ],
+   [
+    "Tuolumne Meadows",
+    37.873,
+    -119.359
+   ],
+   [
+    "Donohue Pass",
+    37.759,
+    -119.25
+   ],
+   [
+    "Thousand Island Lake",
+    37.727,
+    -119.185
+   ],
+   [
+    "Reds Meadow",
+    37.615,
+    -119.075
+   ],
+   [
+    "Silver Pass",
+    37.47,
+    -118.92
+   ],
+   [
+    "Muir Trail Ranch",
+    37.234,
+    -118.89
+   ],
+   [
+    "Muir Pass",
+    37.112,
+    -118.67
+   ],
+   [
+    "Mather Pass",
+    37.03,
+    -118.46
+   ],
+   [
+    "Pinchot Pass",
+    36.942,
+    -118.406
+   ],
+   [
+    "Rae Lakes",
+    36.804,
+    -118.399
+   ],
+   [
+    "Forester Pass",
+    36.694,
+    -118.373
+   ],
+   [
+    "Crabtree Meadow",
+    36.563,
+    -118.355
+   ],
+   [
+    "Mount Whitney",
+    36.5785,
+    -118.2923,
+    "exact"
+   ]
+  ]
+ },
+ "r2r": {
+  "name": "Grand Canyon Rim to Rim",
+  "title": "GRAND CANYON RIM TO RIM",
+  "region": "Arizona, USA",
+  "days": 2,
+  "radius": 0.03,
+  "exag": 1.3,
+  "sub": "NORTH KAIBAB TO BRIGHT ANGEL  \u00b7  38 KM",
+  "way": [
+   [
+    "North Kaibab Trailhead",
+    36.217,
+    -112.057
+   ],
+   [
+    "Cottonwood Campground",
+    36.158,
+    -112.047
+   ],
+   [
+    "Phantom Ranch",
+    36.105,
+    -112.094
+   ],
+   [
+    "Havasupai Gardens",
+    36.078,
+    -112.127
+   ],
+   [
+    "Bright Angel Trailhead",
+    36.057,
+    -112.144
+   ]
+  ]
+ },
+ "wct": {
+  "name": "West Coast Trail",
+  "title": "WEST COAST TRAIL",
+  "region": "Vancouver Island, Canada",
+  "days": 6,
+  "radius": 0.04,
+  "exag": 2.0,
+  "sub": "PACHENA BAY TO GORDON RIVER  \u00b7  75 KM",
+  "way": [
+   [
+    "Pachena Bay",
+    48.79,
+    -125.117
+   ],
+   [
+    "Tsusiat Falls",
+    48.675,
+    -124.86
+   ],
+   [
+    "Nitinat Narrows",
+    48.668,
+    -124.836
+   ],
+   [
+    "Carmanah Point",
+    48.612,
+    -124.752
+   ],
+   [
+    "Walbran Creek",
+    48.576,
+    -124.6
+   ],
+   [
+    "Thrasher Cove",
+    48.556,
+    -124.475
+   ],
+   [
+    "Gordon River",
+    48.573,
+    -124.415
+   ]
+  ],
+  "wmt": 6955341
+ },
+ "kinabalu": {
+  "name": "Mount Kinabalu",
+  "title": "MOUNT KINABALU",
+  "region": "Sabah, Malaysia",
+  "days": 2,
+  "hi": 4095,
+  "radius": 0.02,
+  "exag": 1.0,
+  "sub": "TIMPOHON GATE TO LOW'S PEAK  \u00b7  4095 M",
+  "way": [
+   [
+    "Timpohon Gate",
+    6.031,
+    116.543
+   ],
+   [
+    "Laban Rata",
+    6.055,
+    116.56
+   ],
+   [
+    "Sayat-Sayat",
+    6.065,
+    116.559
+   ],
+   [
+    "Low's Peak",
+    6.075,
+    116.558,
+    "exact"
+   ]
+  ]
+ },
+ "fuji": {
+  "name": "Mount Fuji (Yoshida Trail)",
+  "title": "MOUNT FUJI",
+  "region": "Japan",
+  "days": 2,
+  "hi": 3776,
+  "radius": 0.02,
+  "exag": 1.0,
+  "sub": "YOSHIDA TRAIL TO THE SUMMIT  \u00b7  3776 M",
+  "way": [
+   [
+    "Fuji Subaru Line 5th Station",
+    35.395,
+    138.733
+   ],
+   [
+    "7th Station",
+    35.38,
+    138.742
+   ],
+   [
+    "Hon-Hachigome",
+    35.369,
+    138.737
+   ],
+   [
+    "Mount Fuji",
+    35.3606,
+    138.7274,
+    "exact"
+   ]
+  ]
+ },
+ "kumano": {
+  "name": "Kumano Kodo (Nakahechi)",
+  "title": "KUMANO KODO",
+  "region": "Kii Peninsula, Japan",
+  "days": 4,
+  "radius": 0.04,
+  "exag": 1.5,
+  "sub": "TAKIJIRI-OJI TO KUMANO HONGU TAISHA  \u00b7  38 KM",
+  "way": [
+   [
+    "Takijiri-oji",
+    33.788,
+    135.496
+   ],
+   [
+    "Takahara",
+    33.793,
+    135.525
+   ],
+   [
+    "Chikatsuyu",
+    33.8,
+    135.598
+   ],
+   [
+    "Hosshinmon-oji",
+    33.827,
+    135.727
+   ],
+   [
+    "Kumano Hongu Taisha",
+    33.84,
+    135.773
+   ]
+  ]
  }
 }

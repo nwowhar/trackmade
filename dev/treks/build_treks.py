@@ -101,6 +101,46 @@ def terrain(lat0, lat1, lon0, lon1, w=260):
     P = np.pad(Z, 1, mode='edge'); Z = sliding_window_view(P, (3, 3)).mean(axis=(2, 3))
     return Z, z
 
+def wmt_route(rid, start=None):
+    """Official alignment of an OSM hiking route relation via Waymarked Trails, chained into one line
+    from the segment nearest `start`, attaching the nearest loose end each time (drops far-off variants)."""
+    js = json.loads(get(f'https://hiking.waymarkedtrails.org/api/v1/details/relation/{rid}'))
+    R = 6378137.0
+    ll = lambda x, y: (math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2), math.degrees(x / R))
+    segs = []
+    def join(ws):
+        out = []
+        for w in ws:
+            if out and hav(out[-1], w[-1]) < hav(out[-1], w[0]): w = w[::-1]
+            out += w if not out else w[1:]
+        return out
+    def walk(node):
+        if isinstance(node, dict):
+            if 'ways' in node:
+                ws = [[ll(*c) for c in w['geometry']['coordinates']] for w in node['ways']
+                      if w.get('geometry') and w.get('role', '') in ('', 'main', 'forward', 'backward')]
+                if ws: segs.append(join(ws))
+                return
+            for k in ('main',):
+                if k in node: walk(node[k])
+        elif isinstance(node, list):
+            for n in node: walk(n)
+    walk(js['route'])
+    if not segs: raise RuntimeError('no geometry')
+    if start is None: start = segs[0][0]
+    k = min(range(len(segs)), key=lambda i: min(hav(start, segs[i][0]), hav(start, segs[i][-1])))
+    cur = segs.pop(k)
+    if hav(start, cur[-1]) < hav(start, cur[0]): cur = cur[::-1]
+    while segs:
+        e = cur[-1]
+        k = min(range(len(segs)), key=lambda i: min(hav(e, segs[i][0]), hav(e, segs[i][-1])))
+        d0, d1 = hav(e, segs[k][0]), hav(e, segs[k][-1])
+        if min(d0, d1) > 3: break
+        sg = segs.pop(k)
+        cur += sg if d0 <= d1 else sg[::-1]
+    km = sum(hav(cur[i - 1], cur[i]) for i in range(1, len(cur)))
+    return [(a, b, None) for a, b in cur], km, js.get('name')
+
 def build(key, t):
     print('==', key)
     rough = t['way']
@@ -110,9 +150,19 @@ def build(key, t):
         pts_named.append((name, pos))
     # 'pass' points aren't routed through (often off the mapped path); their stop goes on the route's high point
     flags = [r[3] if len(r) > 3 else '' for r in rough]
+    if t.get('wmt'):
+        route, km, nm = wmt_route(t['wmt'], pts_named[0][1])
+        print(f'  official route "{nm}": {km:.1f} km, {len(route)} pts')
+        snap = lambda p: min(route, key=lambda q: (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2)
+        pts_named = [(n, snap(p)[:2]) for n, p in pts_named]
+        flags = ['' if f == 'pass' else f for f in flags]
+    else:
+        route = None
     rpts = [(n, p) for (n, p), f in zip(pts_named, flags) if f != 'pass']
-    route, km, at = [], 0.0, {}
-    for (na, a), (nb, b) in zip(rpts, rpts[1:]):
+    legs = [] if route else list(zip(rpts, rpts[1:]))
+    if not route: route, km = [], 0.0
+    at = {}
+    for (na, a), (nb, b) in legs:
         leg, lkm, straight = route_leg(a, b, t.get('profile', 'hiking-mountain'))
         ratio = lkm / max(straight, 0.01)
         if ratio > 2.2:   # hiking profile sometimes detours round a high pass; take the direct trail if it's much shorter
@@ -147,6 +197,9 @@ def build(key, t):
     wkm = (lo1 - lo0) * kx; hkm = (la1 - la0) * 110.57
     gw = 260 if wkm >= hkm else round(300 * wkm / hkm)
     Z, zoom = terrain(la0, la1, lo0, lo1, gw)
+    if all(p[2] is None for p in route):
+        H, W = Z.shape
+        route = [(la, lo, float(Z[min(H - 1, max(0, round((la1 - la) / (la1 - la0) * (H - 1)))), min(W - 1, max(0, round((lo - lo0) / (lo1 - lo0) * (W - 1))))])) for la, lo, _ in route]
     zmin = float(Z.min()) - 30
     q = np.clip(np.round(Z - zmin), 0, 65535).astype('<u2')
     hi = t.get('hi') or int(max(p[2] or 0 for p in route))
