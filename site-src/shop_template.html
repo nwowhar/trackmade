@@ -334,6 +334,13 @@ nav.menu a:hover{border-color:var(--accent)}
 .contact{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px}
 @media (min-width:900px){.contact{grid-template-columns:1fr 1fr;column-gap:24px;padding:28px}.contact .wide{grid-column:1/-1}}
 .contact .cta{justify-self:start}
+.gift .cta{justify-self:start}
+.gift .tiers{display:grid;gap:8px}
+@media (min-width:900px){.gift .tiers{grid-template-columns:1fr 1fr}}
+.gift .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);cursor:pointer}
+.gift .chk input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.gift .fine{margin:0;font-size:13px;color:var(--muted)}
+.gift-link{margin:12px 0 0;font-size:15px}.gift-link a{color:inherit}
 
 /* footer */
 footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;background:var(--soft);color:var(--muted);text-align:left;font-size:14px;
@@ -351,7 +358,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
 <header class="top wrap">
   <a class="logo" href="/" aria-label="TrackMade home">__LOGO__</a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="#build">Design yours</a><a href="#possible">Examples</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a href="#build">Design yours</a><a href="#possible">Examples</a><a href="#how">How it works</a><a href="#gift">Gift cards</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
   <div class="hdr-r">
     <a class="ig" href="https://www.instagram.com/trackmade.co/" aria-label="TrackMade on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
@@ -371,6 +378,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
       <p class="lede">Send the GPS track from your hike, ride or race. We sculpt the real mountains and valleys from satellite data, set your exact route in red, and turn it into a model of your adventure you can put on the shelf and show off. No GPS file? No worries: pick a famous route.</p>
       <div class="price-line"><b>Classic A$99</b><small>Signature A$150. You approve your 3D model before we make it.</small></div>
       <div class="btns"><a class="cta" href="#build" id="hero-cta">Design yours</a><a class="cta line" href="#possible">See examples</a></div>
+      <p class="gift-link">Buying for someone? <a href="#gift">Give a gift card</a>, emailed instantly.</p>
     </div>
   </section>
 
@@ -607,6 +615,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
       <div class="step" id="step4">
         <h3><i>4</i>Checkout</h3>
         <label class="field" for="email">Email for your order confirmation and tracking<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field" for="giftcode">Gift card code (optional)<input class="mono" id="giftcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TM-XXXX-XXXX" maxlength="20"></label>
         <div class="summary" id="summary"></div>
         <button class="cta" id="checkout" type="button">Continue to secure checkout</button>
         <div class="pay">
@@ -636,6 +645,26 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
       <div><b>Real terrain</b><span>Built from satellite elevation data and your own GPS track, set up by a person and checked before it ships.</span></div>
     </div>
     <ul class="badges"><li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="4"/><ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-30 16 16)"/><circle cx="26" cy="9" r="1.6" fill="currentColor"/></svg>Satellite elevation data</li><li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26 L12 11 L17 18 L21 13 L29 26 Z"/><circle cx="23" cy="7" r="2"/></svg>Made to order in Australia</li><li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 L16 4 L28 10 V22 L16 28 L4 22 Z"/><path d="M4 10 L16 16 L28 10 M16 16 V28"/></svg>Packed to travel</li><li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 H19 V22 H3 Z M19 13 H25 L29 17 V22 H19"/><circle cx="8" cy="24" r="2.4"/><circle cx="24" cy="24" r="2.4"/></svg>Tracked shipping Australia-wide</li><li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="2.5"/><path d="M11 14 V10.5 a5 5 0 0 1 10 0 V14"/></svg>Secure checkout by Stripe</li></ul>
+  </section>
+
+  <section id="gift">
+    <div class="sh"><span class="caps">Gift cards</span><h2>Give them their adventure</h2><p>No need to find their GPS file. They choose the trip, send their own track or pick a famous route, and approve their 3D model. Delivery's included, and the card is emailed the moment you pay, so it's never too late.</p></div>
+    <div class="contact gift">
+      <div class="tiers wide" role="radiogroup" aria-label="Gift card">
+        <label class="opt"><input type="radio" name="gtier" value="classic" checked><span><span class="n">Classic</span><span class="d">200 mm model, delivery included</span></span><span class="p">A$__G_CLASSIC__</span></label>
+        <label class="opt"><input type="radio" name="gtier" value="sig"><span><span class="n">Signature</span><span class="d">250 mm model, delivery included</span></span><span class="p">A$__G_SIG__</span></label>
+      </div>
+      <label class="field" for="g-to">Their name<input id="g-to" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Sam"></label>
+      <label class="field" for="g-from">Your name<input id="g-from" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="field wide" for="g-msg">Message (optional)<textarea id="g-msg" maxlength="300" placeholder="e.g. Merry Christmas! Time to put Kokoda on the shelf."></textarea></label>
+      <label class="field" for="g-email">Your email (for the receipt and the gift card)<input id="g-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+      <div class="field"><label class="chk" for="g-direct"><input id="g-direct" type="checkbox">Email it straight to them as well</label>
+        <input id="g-toemail" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" hidden aria-label="Their email"></div>
+      <input id="g-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="cta wide" id="g-buy" type="button">Buy gift card · A$__G_CLASSIC__</button>
+      <p class="fine wide">Secure checkout by Stripe. One use, never expires. They can put it towards the bigger Signature size and pay the difference.</p>
+      <div class="confirm wide" id="g-confirm" hidden></div>
+    </div>
   </section>
 
   <section class="story" id="story">
@@ -669,6 +698,8 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
           <p>Precision 3D printed in matte PLA, in layers 0.08–0.2 mm thin, then checked before it ships: white terrain, grey engraved text and a scarlet red slot-in route with numbered stops. Display it indoors and out of direct sun.</p></details>
         <details><summary>Shipping and timing</summary>
           <p>Ships Australia-wide with tracking. Your 3D model arrives by email within 2 business days. Once you approve, it’s made and posted within 14 days, usually sooner. Australia Post then takes about 2–8 business days, depending on where you are.</p></details>
+        <details><summary>Can I give one as a gift?</summary>
+          <p>Yes. A <a href="#gift" style="color:inherit">gift card</a> covers a model and delivery, is emailed straight after you pay, and never expires. They choose the trip, send their track and approve their 3D model. Already have their GPS file? Order the model directly and put their name on the base.</p></details>
         <details><summary>What if it arrives damaged?</summary>
           <p>Send us a photo through the contact form within 14 days of delivery and we'll remake it or refund you. Every model is packed to survive the trip, so it's rare.</p></details>
         <details><summary>Can I change my mind?</summary>
@@ -693,7 +724,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
 <footer class="foot"><div class="in">
   <div><h4>TrackMade</h4><p>Terrain models of your hikes, rides, races and road trips. Real elevation data, your exact route, made to order in Australia.</p>
     <p><a href="https://www.instagram.com/trackmade.co/">Instagram @trackmade.co</a></p></div>
-  <div><h4>Shop</h4><ul><li><a href="#build">Design yours</a></li><li><a href="#possible">Examples</a></li><li><a href="#build" data-famous="1">Famous routes</a></li><li><a href="#custom">Fully custom</a></li></ul></div>
+  <div><h4>Shop</h4><ul><li><a href="#build">Design yours</a></li><li><a href="#possible">Examples</a></li><li><a href="#build" data-famous="1">Famous routes</a></li><li><a href="#custom">Fully custom</a></li><li><a href="#gift">Gift cards</a></li></ul></div>
   <div><h4>Help</h4><ul><li><a href="#contact">Contact us</a></li><li><a href="#faq">FAQ</a></li><li><a href="/how-to.html">How to send your track</a></li><li><a href="/shipping-returns.html">Shipping &amp; returns</a></li></ul></div>
   <div><h4>Legal</h4><ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of sale</a></li></ul></div>
   <div class="copy">© 2026 TrackMade · ABN 58 291 412 592 · Made to order in Australia</div>
@@ -1253,7 +1284,7 @@ $('checkout').addEventListener('click',()=>{
     if(gpx.length>3e6&&S.pts){const k=Math.ceil(gpx.length/2.6e6);gpx=toGPX(S.pts.filter((p,i)=>i%k===0||i===S.pts.length-1),S.gpxName||'Your trip')}}
   const btn=$('checkout');btn.disabled=true;const was=btn.textContent;btn.textContent='Opening secure checkout…';c.innerHTML='Saving your order…';
   fetch(API+'/api/order?a=create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-    size:S.size.id,email:em,title:$('t-title').value,subtitle:$('t-sub').value,font:S.font,source:S.source==='later'?'later:'+(S.app||'other'):S.source,link:S.link||'',strava:S.strava||null,gpx})})
+    size:S.size.id,email:em,title:$('t-title').value,subtitle:$('t-sub').value,font:S.font,source:S.source==='later'?'later:'+(S.app||'other'):S.source,link:S.link||'',strava:S.strava||null,gpx,gift:$('giftcode').value.trim()})})
    .then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'Checkout didn’t start. Try again.');location.href=j.url}))
    .catch(e=>{c.style.borderLeftColor='var(--accent)';c.textContent=e.message;btn.disabled=false;btn.textContent=was});
 });
@@ -1274,6 +1305,27 @@ $('m-send').addEventListener('click',()=>{const c=$('m-confirm'),em=$('m-email')
   fetch(API+'/api/order?a=contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:$('m-name').value,message:m,website:$('m-web').value})})
    .then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'That didn’t send. Try again.');c.innerHTML='<strong>Sent!</strong> We’ll reply to '+esc(em)+' within a day.';$('m-msg').value='';b.disabled=false}))
    .catch(e=>{c.style.borderLeftColor='var(--accent)';c.textContent=e.message;b.disabled=false})});
+/* ---------- gift cards ---------- */
+{const G={classic:__G_CLASSIC__,sig:__G_SIG__},tier=()=>(document.querySelector('input[name=gtier]:checked')||{}).value||'classic';
+ const label=()=>{$('g-buy').textContent='Buy gift card · A$'+G[tier()]};
+ document.querySelectorAll('input[name=gtier]').forEach(r=>r.addEventListener('change',label));
+ $('g-direct').addEventListener('change',e=>{$('g-toemail').hidden=!e.target.checked;if(e.target.checked)$('g-toemail').focus()});
+ const q=new URLSearchParams(location.search);
+ if(q.get('code'))$('giftcode').value=q.get('code').toUpperCase().slice(0,20);
+ if(q.get('gift')==='done'){const c=$('g-confirm');c.hidden=false;c.innerHTML='<strong>Thank you!</strong> The gift card is on its way to your email. If you chose to send it to them, it’s gone to them too.';track('Purchase',{content_name:'gift card',currency:'AUD'})}
+ $('g-buy').addEventListener('click',()=>{const c=$('g-confirm'),em=$('g-email').value.trim(),to=$('g-to').value.trim(),fr=$('g-from').value.trim(),
+   direct=$('g-direct').checked,te=$('g-toemail').value.trim(),bad=(m,el)=>{c.hidden=false;c.style.borderLeftColor='var(--accent)';c.textContent=m;el&&el.focus()};
+  if(!to)return bad('Who’s it for? Add their name.',$('g-to'));
+  if(!fr)return bad('Add your name so they know who it’s from.',$('g-from'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad('Add your email so we can send you the gift card.',$('g-email'));
+  if(direct&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(te))return bad('Add their email, or untick “Email it straight to them”.',$('g-toemail'));
+  c.hidden=false;c.style.borderLeftColor='var(--ok)';track('InitiateCheckout',{value:G[tier()],currency:'AUD',content_name:'gift card'});
+  if(API===null){c.innerHTML='<strong>Ready for checkout.</strong> On the live site this opens secure payment for A$'+G[tier()]+', then emails the gift card to '+esc(em)+(direct?' and '+esc(te):'')+'.';return}
+  const b=$('g-buy'),was=b.textContent;b.disabled=true;b.textContent='Opening secure checkout…';c.textContent='One moment…';
+  fetch(API+'/api/order?a=gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tier:tier(),email:em,to,from:fr,to_email:direct?te:'',message:$('g-msg').value,website:$('g-web').value})})
+   .then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'Checkout didn’t start. Try again.');location.href=j.url}))
+   .catch(e=>{bad(e.message);b.disabled=false;b.textContent=was})});
+ label()}
 /* ---------- What's possible + fully custom ---------- */
 document.querySelectorAll('.gcard button[data-go], .tile button[data-go]').forEach(b=>b.addEventListener('click',()=>{const go=b.dataset.go;track('ViewContent',{content_name:'possible:'+go});
   if(go==='trails'){$('tab-famous').click();loadSample('bibbulmun',true);$('build').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}

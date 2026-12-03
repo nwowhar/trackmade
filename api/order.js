@@ -6,6 +6,7 @@
 //   POST /api/order?a=respond  {ref,t,action:'approve'|'changes',note}                 -> the order
 //   POST /api/order?a=check    {text}                                                  -> {links:[{url,site,state,title,km}]} (can we see their activity?)
 //   POST /api/order?a=pay      {ref,t}                                                 -> {url} (pay a custom request's price)
+//   POST /api/order?a=gift     {tier,email,from,to,to_email,message}                  -> {url} (buy a gift card)
 //   GET  /api/order?a=ping                                                             -> {ok} (daily Vercel cron: keeps the free Supabase project from pausing)
 import { handle, query, json, readJson, HttpError } from '../lib/http.js';
 import * as orders from '../lib/orders.js';
@@ -25,6 +26,7 @@ export default handle(async (req, res) => {
   }
   if (req.method !== 'POST') throw new HttpError(405, 'Method not allowed');
   if (a === 'create') return json(res, 200, await orders.createOrder(await readJson(req, 4_000_000)));
+  if (a === 'gift') return json(res, 200, await orders.buyGift(await readJson(req, 20_000)));
   if (a === 'request') return json(res, 200, await orders.createRequest(await readJson(req, 20_000)));
   if (a === 'contact') return json(res, 200, await orders.contactMessage(await readJson(req, 20_000)));
   if (a === 'respond') {

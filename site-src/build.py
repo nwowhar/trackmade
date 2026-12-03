@@ -22,6 +22,12 @@ LOGO = open(f'{D}/logo_inline.svg', encoding='utf-8').read()
 sub = {'__LOGO__': LOGO, '__SAMPLES__': json.dumps(inline, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'),
        '__G_EBC__': gal['g_ebc'], '__G_CHI__': gal['g_chi'], '__G_LAP__': gal.get('g_lap', gal['g_ebc']), '__LAPKM__': f"{gal['lap_km']:,}",
        '__G_TRAIL__': gal['g_trail']}
+# gift card prices = model + flat shipping, read from lib/config.js so the page and the server always agree
+import re
+cfg = open(f'{ROOT}/lib/config.js', encoding='utf-8').read()
+price = lambda k: int(re.search(rf"\b{k}:\s*{{[^}}]*?price:\s*(\d+)", cfg).group(1))
+ship = int(re.search(r"SHIPPING = \[\s*{[^}]*?amount:\s*(\d+)", cfg).group(1))
+sub['__G_CLASSIC__'] = str(price('classic') + ship); sub['__G_SIG__'] = str(price('sig') + ship)
 for k, v in sub.items():
     assert k in t, k
     t = t.replace(k, v)
