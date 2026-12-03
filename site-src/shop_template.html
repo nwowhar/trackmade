@@ -425,6 +425,7 @@ footer.foot{margin:56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;bac
       <label class="field wide" for="c-what">What would you like made?<textarea id="c-what" placeholder="e.g. Our 3-month lap of Australia, both of our names on the base, with the 12 places we stopped longest marked."></textarea></label>
       <label class="field" for="c-link">Link or route (optional)<input id="c-link" type="text" placeholder="Garmin or Komoot link, or a route name" autocomplete="off"></label>
       <label class="field" for="c-email">Your email<input id="c-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+      <input id="c-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="wide"><button class="cta" id="c-send" type="button">Send request</button><div class="confirm" id="c-confirm" hidden></div></div>
     </section>
     </div>
@@ -1284,7 +1285,7 @@ $('c-send').addEventListener('click',()=>{const c=$('c-confirm'),em=$('c-email')
   c.style.borderLeftColor='var(--ok)';track('Lead',{content_name:'custom'});
   if(API===null){c.innerHTML='<strong>Request ready.</strong> On the live site this sends your idea to us, and we reply to '+esc(em)+' with a 3D preview and a price within 2 days.';return}
   const b=$('c-send');b.disabled=true;c.textContent='Sending…';
-  fetch(API+'/api/order?a=request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,what:w,link:($('c-link')||{}).value||''})})
+  fetch(API+'/api/order?a=request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,what:w,link:($('c-link')||{}).value||'',website:$('c-web').value})})
    .then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'That didn’t send. Try again.');
      c.innerHTML='<strong>Sent!</strong> We’ll reply to '+esc(em)+' with a 3D preview and a price within 2 days.';$('c-what').value=''}))
    .catch(e=>{c.style.borderLeftColor='var(--accent)';c.textContent=e.message;b.disabled=false})});
