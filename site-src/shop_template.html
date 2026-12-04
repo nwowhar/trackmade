@@ -335,6 +335,16 @@ nav.menu a:hover{border-color:var(--accent)}
 @media (min-width:900px){.contact{grid-template-columns:1fr 1fr;column-gap:24px;padding:28px}.contact .wide{grid-column:1/-1}}
 .contact .cta{justify-self:start}
 .gift .cta{justify-self:start}
+/* order review panel (you, from /admin on your phone) */
+.rv{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1d2125;color:#fff;padding:12px max(14px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -6px 24px rgba(0,0,0,.25);display:grid;gap:8px;font-size:14px;max-height:70vh;overflow:auto}
+.rv .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rv b{font-size:15px}.rv a{color:#fff}
+.rv textarea{font:15px var(--f-body);border-radius:8px;border:0;padding:9px 10px;min-height:54px;width:100%;color:var(--ink)}
+.rv input[type=range]{flex:1;min-width:120px;accent-color:#ff5a51}
+.rv button{font:600 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:6px;padding:12px 16px;cursor:pointer}
+.rv .go{background:#e5322d;color:#fff}.rv .ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.rv .msg{color:#cfd6dc}.rv .warn{color:#ffb4ae}
+body.reviewing .bar{display:none}body.reviewing main{padding-bottom:260px}
 .gift .tiers{display:grid;gap:8px}
 @media (min-width:900px){.gift .tiers{grid-template-columns:1fr 1fr}}
 .gift .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);cursor:pointer}
@@ -747,7 +757,8 @@ const COLOURS=[{id:'red',n:'Scarlet red',hex:'#c8302a'}]   // one route colour f
 const S={track:null,size:SIZES[0],colour:COLOURS[0],font:'Sora',source:'example',link:'',files:0,exag:1.5};
 
 /* ---- marketing pixel hook: replace with Meta Pixel / GA4 when live ---- */
-function track(ev,data){try{if(window.fbq)window.fbq('track',ev,data||{})}catch(e){}}
+const REVIEW=(new URLSearchParams(location.search).get('review')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);   // you, checking an order from /admin
+function track(ev,data){if(REVIEW)return;try{if(window.fbq)window.fbq('track',ev,data||{})}catch(e){}}
 track('ViewContent',{content_name:'TrackMade relief'});
 
 /* ---------- 3D viewer ---------- */
@@ -1342,7 +1353,54 @@ $('c-send').addEventListener('click',()=>{const c=$('c-confirm'),em=$('c-email')
      c.innerHTML='<strong>Sent!</strong> We’ll reply to '+esc(em)+' with a 3D preview and a price within 2 days.';$('c-what').value=''}))
    .catch(e=>{c.style.borderLeftColor='var(--accent)';c.textContent=e.message;b.disabled=false})});
 
+/* ---------- order review: you open /?review=TM-1001 from the dashboard (logged in). The customer's track and text load here,
+   you spin it to a good angle, adjust the height if needed, and send the picture as their order confirmation. ---------- */
+async function startReview(ref){
+  document.body.classList.add('reviewing');controls.autoRotate=false;
+  const p=document.createElement('div');p.className='rv';p.innerHTML=`<div class="row"><b>Checking ${esc(ref)}</b><span class="msg" id="rv-msg">Loading the order…</span><a href="/admin#${esc(ref)}" style="margin-left:auto">Back to orders</a></div>`;
+  document.body.appendChild(p);const say=(t,cls)=>{const m=$('rv-msg');m.className=cls||'msg';m.innerHTML=t};
+  let j;try{const r=await fetch('/api/admin?a=get&ref='+encodeURIComponent(ref),{credentials:'same-origin'});j=await r.json();
+    if(r.status===401)return say('You’re logged out. <a href="/admin">Log in</a>, then tap Check the model again.','warn');if(!r.ok)throw new Error(j.error||'Couldn’t load the order')}
+  catch(e){return say(esc(e.message),'warn')}
+  const o=j.order,sz=SIZES.find(x=>x.id===o.size);if(sz){S.size=sz;const el=$('size-'+sz.id);if(el)el.checked=true}
+  if(o.font)setFont(o.font);
+  const setText=()=>{if(o.title)$('t-title').value=o.title;if(o.subtitle)$('t-sub').value=o.subtitle;redrawText();sync()};   // blank on the order: keep what the route suggests, so what you send is what gets printed
+  $('build').scrollIntoView({block:'start'});
+  const src=o.source||'',fm=src.startsWith('famous:')?src.slice(7):null,msg=document.createElement('p');
+  try{
+    if(j.track_url){say('Loading their track…');const tr=await fetch('/api/admin?a=gpx&ref='+encodeURIComponent(ref),{credentials:'same-origin'});if(!tr.ok)throw new Error('couldn’t download it');const b=await tr.arrayBuffer();const t=await readTrack('track.gpx',b);
+      if(!t||t.pts.length<2)throw new Error('Their track file has no points.');await useTrack(t.pts,t.name?[t.name]:[],{msg,count:1,unit:'file',units:'files',source:'file'})}
+    else if(fm&&Object.keys(SAMPLES).some(k=>SAMPLES[k].name===fm)){say('Loading '+esc(fm)+'…');const key=Object.keys(SAMPLES).find(k=>SAMPLES[k].name===fm);loadSample(key,true);
+      for(let i=0;i<60&&!(S.track&&S.track.name===SAMPLES[key].name);i++)await new Promise(r=>setTimeout(r,250))}
+    else if(src==='link'&&o.link){say('Checking their link…');const r=await fetch('/api/order?a=check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:o.link})});
+      const kt=((await r.json()).links||[]).filter(l=>l.state==='ok'&&l.pts&&l.pts.length>1);
+      if(!kt.length)return say(`We can’t load this link here (${esc(o.link.slice(0,60))}). Garmin needs Studio on the PC: download the GPX there, or add it in Studio.`,'warn');
+      const pts=[];kt.forEach(l=>l.pts.forEach(q=>pts.push({lat:q[0],lon:q[1],ele:q[2],t:q[3]})));await useTrack(pts,kt.map(l=>l.title).filter(Boolean),{msg,count:kt.length,unit:'tour',units:'tours',source:'link'})}
+    else return say(src.startsWith('later:')?'No track yet: they’re emailing it. Add it in Studio when it arrives.':fm?`“${esc(fm)}” isn’t one of the 50 famous routes, so build it in Studio.`:'No track on this order yet.','warn')
+  }catch(e){return say('Couldn’t load the track: '+esc(e.message||e),'warn')}
+  setText();
+  p.innerHTML=`<div class="row"><b>${esc(ref)} · ${esc(sz?sz.n:o.size)}</b><span class="msg">Spin and zoom it to a good angle, check the text in step 3, then send.</span><a href="/admin#${esc(ref)}" style="margin-left:auto">Back to orders</a></div>
+   <div class="row"><span>Height</span><input type="range" id="rv-ex" min="1" max="10" step="0.1" value="${S.exag}"><span id="rv-exv">${(+S.exag).toFixed(1)}×</span></div>
+   <textarea id="rv-note" maxlength="1000" placeholder="Optional note to the customer, e.g. I trimmed the crop slightly so the summit sits in the middle."></textarea>
+   <div class="row"><button class="go" id="rv-send" type="button">${o.preview_url?'Send updated confirmation':'Send order confirmation'}</button><button class="ghost" id="rv-text" type="button">Edit text</button><span class="msg" id="rv-msg"></span></div>`;
+  $('rv-ex').addEventListener('input',e=>{S.exag=+e.target.value;$('rv-exv').textContent=S.exag.toFixed(1)+'×';build(true)});
+  $('rv-text').addEventListener('click',()=>$('step3').scrollIntoView({behavior:'smooth',block:'start'}));
+  if(!['new','changes_requested','preview_sent'].includes(o.status)){$('rv-send').disabled=true;say(`This order is “${esc(o.status)}”, so there’s nothing to send.`,'warn')}
+  $('rv-send').addEventListener('click',async()=>{if(!fitCheck())return say('The text is too long for this size. Shorten it in step 3.','warn');
+    // render one clean 1200×900 frame and take it as the picture
+    const r=viewer.getBoundingClientRect(),W=1200,H=900;renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();renderer.render(scene,camera);
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');   // the viewer is see-through: put it on the page's light grey
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6f5f2');g.addColorStop(1,'#e6e4df');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.drawImage(renderer.domElement,0,0);
+    const img=cv.toDataURL('image/jpeg',0.9);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));resize();
+    const b=$('rv-send');b.disabled=true;say('Sending…');
+    try{const res=await fetch('/api/admin?a=preview',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ref,image:img,note:$('rv-note').value,title:$('t-title').value,subtitle:$('t-sub').value,font:S.font})});
+      const jj=await res.json();if(!res.ok)throw new Error(jj.error||'Didn’t send');
+      say(`Sent ✓ ${esc(o.email||'The customer')} has it. <a href="/admin#${esc(ref)}">Back to orders</a>`)}
+    catch(e){b.disabled=false;say(esc(e.message),'warn')}})}
+
 sync();
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>loadSample('ebc',false));
+if(REVIEW)startReview(REVIEW);
+else (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>loadSample('ebc',false));
 })();
 </script>

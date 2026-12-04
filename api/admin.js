@@ -1,6 +1,7 @@
 // Your side: the dashboard (password login, cookie) and TrackMade Studio (Authorization: Bearer ADMIN_API_KEY).
 //   POST login {password} · POST logout · GET me
 //   GET  list[&status=new,approved]   GET get&ref=TM-1001 (includes a 1-hour download link for the GPS track)
+//   GET  gpx&ref=TM-1001 (the customer's GPS track itself, for checking the model on your phone)
 //   POST status {ref,status,tracking_number} · POST note {ref,note} · POST preview {ref,image(base64),type,note}
 //   POST production {ref, plate:'terrain'|'route', state:'queued'|'printing'|'printed'}  (print tracking, from Studio)
 //   POST track {ref, gpx}  (a GPX you downloaded from the customer's link, added in Studio)
@@ -55,6 +56,12 @@ export default handle(async (req, res) => {
     return json(res, 200, { order: rest, track_url: o.track_path ? await db.signedUrl('tracks', o.track_path, 3600) : null,
                             customer_link: `/order/${o.ref}?t=${o.token}` });
   }
+  if (req.method === 'GET' && a === 'gpx') {
+    const o = await find(query(req).ref);
+    if (!o.track_path) throw new HttpError(404, 'No track file on this order');
+    res.statusCode = 200; res.setHeader('Content-Type', 'application/gpx+xml'); res.setHeader('Cache-Control', 'no-store');
+    return res.end(await db.getFile('tracks', o.track_path));
+  }
   if (req.method !== 'POST') throw new HttpError(405, 'Method not allowed');
   const b = await readJson(req, 4_200_000);
   const o = await find(b.ref);
@@ -72,7 +79,7 @@ export default handle(async (req, res) => {
   else if (a === 'preview') {
     const m = /^data:(image\/(?:jpeg|png));base64,/.exec(b.image || '');
     const buf = Buffer.from(String(b.image || '').replace(/^data:[^,]+,/, ''), 'base64');
-    done = await orders.sendPreview(o, buf, m ? m[1] : (b.type || 'image/jpeg'), b.note);
+    done = await orders.sendPreview(o, buf, m ? m[1] : (b.type || 'image/jpeg'), b.note, { title: b.title, subtitle: b.subtitle, font: b.font });
   } else throw new HttpError(404, 'Not found');
   const { token, ...rest } = done;
   json(res, 200, { order: rest });

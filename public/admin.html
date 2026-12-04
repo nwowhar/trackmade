@@ -20,7 +20,7 @@ header img{height:30px}
 input,textarea,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff}
 textarea{min-height:80px}
 button{font:600 14px Sora,sans-serif;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--ink);color:#fff}
-button.red{background:var(--accent)}button.soft{background:var(--soft);color:var(--ink)}button:disabled{opacity:.5}
+button.red,a.btn.red{background:var(--accent)}a.btn{display:block;text-align:center;font:600 15px Sora,sans-serif;border-radius:10px;padding:13px 14px;color:#fff;text-decoration:none}button.soft{background:var(--soft);color:var(--ink)}button:disabled{opacity:.5}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
 .tabs button{background:var(--card);color:var(--ink);box-shadow:0 0 0 1.5px var(--line)}
 .tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
@@ -193,6 +193,8 @@ async function open(ref){$('detail').hidden=false;$('panel').innerHTML='<p>Loadi
     <button class="red" id="sendQuote">Send price</button>
     <button class="soft" id="decline">Decline request</button></div>`:''}
   ${['new','changes_requested','preview_sent'].includes(o.status)?`<div class="card" style="display:grid;gap:8px">
+    <a class="btn red" href="/?review=${encodeURIComponent(o.ref)}">Check the model on this phone →</a>
+    <p class="muted" style="margin:0">Builds their 3D model from the track, lets you set the angle and text, and sends it. Or upload Studio’s picture:</p>
     <label>Photo of the model (Studio’s preview.png)<input type="file" id="img" accept="image/png,image/jpeg"></label>
     <textarea id="pnote" placeholder="Optional note to the customer, e.g. I trimmed the crop slightly so the summit sits in the middle."></textarea>
     <button class="red" id="sendPrev">${o.preview_url?'Send updated confirmation':'Send order confirmation'}</button></div>`:''}
